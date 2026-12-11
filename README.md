@@ -11,6 +11,8 @@
 
 ![AURA listening room](docs/screenshots/listening.png)
 
+[Russian screenshots for Telegram](docs/telegram/README.md)
+
 ## A library that stays yours
 
 Import audio from your device, keep the original bytes, and listen without an account or a connection. AURA has no online music catalogue, ads, analytics or subscription. Network access is used only when you explicitly connect to your own local AURA server.
@@ -24,7 +26,7 @@ Import audio from your device, keep the original bytes, and listen without an ac
 - **Share a whole playlist:** `.aurapack` contains the audio itself plus AURA metadata. Or share an unmodified audio file. Choose **Create package** to open a dedicated library selection mode. Normal library browsing has no checkboxes. Android uses the system share sheet; Windows saves a file to attach in your messenger.
 - **Open first, save later:** opening an audio attachment offers temporary listening or an explicit save to the collection.
 - **Android playback:** background service, notification and lock-screen controls, plus a home-screen widget with artwork and transport controls.
-- **Self-hosted transfer:** an optional Windows LAN server exports your library using a random access key. Switch it off after downloading; playback remains offline.
+- **Self-hosted transfer:** an optional Windows LAN server connects with a single address, compares collections and downloads only missing audio, with animated progress. No access key is required. Switch it off after downloading; playback remains offline.
 
 | Library | Sound and effects |
 | --- | --- |
@@ -74,7 +76,7 @@ Windows uses a local SQLite catalogue, separate artwork files and background met
 
 AURA Pack v1 is a ZIP/ZIP64 containing `manifest.json` and unmodified audio files. Small and full-screen artwork are embedded in the manifest and bound to the track hash, so covers also travel through LAN sharing without requiring the original neighbouring JPG. Imports validate paths, sizes, SHA-256 hashes and playlist references. AURA has no fixed package-size, track-count or manifest-size quota. ZIP64 supports large archives; practical capacity depends on storage, memory and the receiving messenger. Import filters also apply to packages and prune excluded playlist references. Reimporting a pack skips identical audio but creates a separate copy of its playlists. See [the format specification](docs/FORMAT.md).
 
-The LAN server is disabled by default and provides read-only `/v1/library` and `/v1/bundle` endpoints using a Bearer access key. Clients accept local addresses only. Plain local HTTP does not encrypt the key or music; use a trusted network. No public hosting or Internet music service is included.
+The LAN server is disabled by default. When enabled, devices on the local network can read the catalogue and download audio without a key. Clients accept local addresses only; server requests from public IPs or browser origins are rejected. `GET /v1/library` compares SHA-256 track identities; `POST /v1/bundle` with an `ids` array downloads only missing audio. `GET /v1/bundle` retains full-library compatibility. Sharing is read-only and local HTTP is unencrypted. Turn sharing off when finished. No public hosting or Internet music service is included.
 
 ## Build from source
 
@@ -93,6 +95,7 @@ The Android build uses SDK 36, Build Tools 36.0.0, Gradle 8.14.3 and AGP 8.13.2.
 ```powershell
 npm.cmd run verify:ui
 npm.cmd run verify:languages
+node tools/verify-experience.cjs
 node tools/verify-package.cjs
 python tools/package-release.py
 ```

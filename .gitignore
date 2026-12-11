@@ -36,3 +36,4 @@ tools/*.cjs
 !tools/verify-package.cjs
 !tools/verify-library-scale.cjs
 !tools/verify-localization.cjs
+!tools/verify-experience.cjs

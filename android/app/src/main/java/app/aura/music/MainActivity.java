@@ -82,8 +82,8 @@ public final class MainActivity extends Activity {
             case "shareRaw":{JSONObject t=app.library.track(p.getString("id"));File dest=new File(exports(),safeName(t.optString("artist")+" — "+t.optString("title"))+"."+t.getString("ext"));Files.copy(app.library.trackFile(t.getString("id")).toPath(),dest.toPath(),StandardCopyOption.REPLACE_EXISTING);shareFile(dest,ShareProviderType(t.getString("ext")));return new JSONObject().put("path",dest.getName());}
             case "copy":ui(()->{((ClipboardManager)getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("AURA",p.optString("text")));return null;});return true;
             case "clearCache":return true;
-            case "serverLibrary":return Network.serverLibrary(p.getString("url"),p.getString("token"));
-            case "serverDownload":{File dest=new File(app.library.cache,UUID.randomUUID()+".aurapack");try{app.emit("progress",new JSONObject().put("label","Скачивание библиотеки с вашего сервера"));Network.serverDownload(p.getString("url"),p.getString("token"),dest);return app.library.importPack(dest).put("state",app.library.snapshot());}finally{dest.delete();app.emit("progress",null);}}
+            case "serverLibrary":return Network.serverLibrary(p.getString("url"),p.optString("token",null));
+            case "serverDownload":{File dest=new File(app.library.cache,UUID.randomUUID()+".aurapack");try{app.emit("transferProgress",new JSONObject().put("phase","preparing"));Network.serverDownload(p.getString("url"),p.optString("token",null),dest,p.optJSONArray("ids"),(current,total)->app.emit("transferProgress",new JSONObject().put("phase","downloading").put("current",current).put("total",total)));app.emit("transferProgress",new JSONObject().put("phase","importing"));return app.library.importPack(dest).put("state",app.library.snapshot());}finally{dest.delete();app.emit("progress",null);}}
             default:throw new IOException("Неизвестная операция");
         }
     }

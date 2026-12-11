@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.1
+
+- Give the radial spectrum its own responsive field and fit all rays together, preserving peak proportions without flat clipping edges.
+- Read floating-point audio spectra to retain differences in loud passages; reserve tall excursions for actual musical peaks.
+- Simplify LAN sharing to a single address with no access key. Sharing remains explicitly enabled and read-only within the local network.
+- Compare track hashes before transfer and download only missing audio, with animated connection, download and local-save stages.
+- Restore complete playlists without creating identical copies on repeated synchronisation.
+- Add Russian screenshots prepared for Telegram, alongside the English repository screenshots.
+
 ## 0.3.0
 
 - Add a first-launch setup and six bundled interface languages; regenerate README screenshots in English.

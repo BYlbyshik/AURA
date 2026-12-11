@@ -39,4 +39,4 @@ JPEG/PNG/WebP data URLs are accepted for covers. `cover` contains the list thumb
 
 Validation/extraction happens in a staging directory. Metadata is committed only after all tracks and lists validate. Staging content is removed after failure. SHA-256 protects byte integrity; it is not an author signature.
 
-`aura://library?url=<LAN server>&token=<key>` fills the connection form; it never downloads automatically. Library links contain the server key and are not written into music packages. No online music catalogue or archive links are provided.
+`aura://library?url=<LAN server>` fills the connection form; it never downloads automatically. No access key is needed for the explicitly enabled local server. Legacy links can still supply an existing server token automatically. Library links are not written into music packages. No online music catalogue or archive links are provided.
