@@ -18,9 +18,10 @@ Import audio from your device, keep the original bytes, and listen without an ac
 - **My Wave:** shuffle your collection, favourites or a playlist, with random, balanced and less-played modes.
 - **A listening room:** artwork, a coloured spectrum, gentle motion and direct playback controls. Visual styles, palettes and intensity are adjustable; motion can be disabled.
 - **Sound controls:** a real ten-band equalizer, preamp, presets, playback speed, repeat, sleep timer and a saved queue.
-- **A detailed collection:** embedded artwork, original file tags, genres, styles and technical information. Personal edits stay in AURA; source files are not rewritten.
+- **A detailed collection:** embedded or neighbouring JPG/PNG/WebP artwork, original file tags, genres, styles and technical information. Personal edits stay in AURA; source files are not rewritten.
 - **Smart import:** SHA-256 catches identical files. Local acoustic fingerprints can recognise the same recording across encodings and filenames. A preferred copy keeps favourites, notes, manual edits, playlist positions and playback references.
-- **Share a whole playlist:** `.aurapack` contains the audio itself plus AURA metadata. Or share an unmodified audio file. Android uses the system share sheet; Windows saves a file to attach in your messenger.
+- **Import your way:** skip tracks under 30 seconds by default, change the threshold, exclude unknown durations, or accept lossless audio only. Existing tracks can be filtered by duration and reviewed for removal; source audio is retained.
+- **Share a whole playlist:** `.aurapack` contains the audio itself plus AURA metadata. Or share an unmodified audio file. Choose **Create package** to open a dedicated library selection mode. Normal library browsing has no checkboxes. Android uses the system share sheet; Windows saves a file to attach in your messenger.
 - **Open first, save later:** opening an audio attachment offers temporary listening or an explicit save to the collection.
 - **Android playback:** background service, notification and lock-screen controls, plus a home-screen widget with artwork and transport controls.
 - **Self-hosted transfer:** an optional Windows LAN server exports your library using a random access key. Switch it off after downloading; playback remains offline.
@@ -29,9 +30,14 @@ Import audio from your device, keep the original bytes, and listen without an ac
 | --- | --- |
 | ![Library](docs/screenshots/library.png) | ![Equalizer](docs/screenshots/equalizer.png) |
 
-Screenshots use generated test audio and original AURA artwork. The current application interface is in Russian; repository documentation is available in English and Russian.
+Screenshots use generated test audio and original AURA artwork. The interface includes Russian, Belarusian, Ukrainian, English, German and French. The screenshots above show the English interface; all language dictionaries are bundled for offline use.
 
 ## Get started
+
+The first launch walks through language, effects and library preferences, then offers file/folder import or a skip. You can reopen setup or change language in Settings.
+
+![First-time setup in English](docs/screenshots/onboarding.png)
+
 
 Use the packages attached to a published release, or build them yourself:
 
@@ -43,7 +49,7 @@ Use the packages attached to a published release, or build them yourself:
 
 Windows packages are not commercially code-signed. Android application data is private to the app and is removed when the app is uninstalled. Export your collection before removing it or moving to a new device.
 
-Add files or a folder from **Add music**. Use **Sound and effects** for the equalizer and visual preferences. On Android, add the **AURA** widget through your launcher's widget picker. The desktop library folder can be opened from Settings.
+Add files or a folder from **Add music**. If an existing track has no image, use **Settings → Load artwork from folder** and choose the original music folder. This updates matching records without importing new audio. Embedded images take priority over same-name sidecars, then `cover`, `folder` or `front` images. Use **Sound and effects** for the equalizer and visual preferences. On Android, add the **AURA** widget through your launcher's widget picker. The desktop library folder can be opened from Settings.
 
 ### Duplicate detection and quality
 
@@ -61,9 +67,12 @@ Windows visuals react to the actual audio analyser. Android visuals are decorati
 
 ## Storage and transfer
 
+**Clear AURA storage** removes the app's local collection, playlists, artwork, history and cache through three confirmations, ending with an `AURA` text check. Original files in external folders and downloaded source packages remain untouched. Language and app preferences are kept; LAN sharing is stopped.
+
+
 Windows uses a local SQLite catalogue, separate artwork files and background metadata workers. Android stores compact state and individual track records. Large covers and complete source tags are loaded on demand, while lists render in batches of 80 entries. Existing version 0.1 libraries migrate locally and keep their original `library.json` backup.
 
-AURA Pack v1 is a ZIP containing `manifest.json` and unmodified audio files. Imports validate paths, sizes, SHA-256 hashes and playlist references. Limits are 512 MiB per track, 2 GiB and 2,000 tracks per pack, and an 8 MiB manifest. Reimporting a pack skips identical audio but creates a separate copy of its playlists. See [the format specification](docs/FORMAT.md).
+AURA Pack v1 is a ZIP/ZIP64 containing `manifest.json` and unmodified audio files. Small and full-screen artwork are embedded in the manifest and bound to the track hash, so covers also travel through LAN sharing without requiring the original neighbouring JPG. Imports validate paths, sizes, SHA-256 hashes and playlist references. AURA has no fixed package-size, track-count or manifest-size quota. ZIP64 supports large archives; practical capacity depends on storage, memory and the receiving messenger. Import filters also apply to packages and prune excluded playlist references. Reimporting a pack skips identical audio but creates a separate copy of its playlists. See [the format specification](docs/FORMAT.md).
 
 The LAN server is disabled by default and provides read-only `/v1/library` and `/v1/bundle` endpoints using a Bearer access key. Clients accept local addresses only. Plain local HTTP does not encrypt the key or music; use a trusted network. No public hosting or Internet music service is included.
 
@@ -83,11 +92,12 @@ The Android build uses SDK 36, Build Tools 36.0.0, Gradle 8.14.3 and AGP 8.13.2.
 
 ```powershell
 npm.cmd run verify:ui
+npm.cmd run verify:languages
 node tools/verify-package.cjs
 python tools/package-release.py
 ```
 
-Tests cover actual desktop playback, DSP, embedded artwork, metadata, temporary opening, playlist editing, pack tampering, cross-platform pack exchange and smart replacement. Android JVM tests cover storage and matching mathematics; lint, APK signatures and 16 KiB native alignment are checked during packaging. The Android widget and playback have not yet been verified on a physical device. Mobile screenshots are desktop-rendered responsive layout checks, not device captures.
+Tests cover actual desktop playback, DSP, embedded artwork, metadata, temporary opening, playlist editing, pack tampering, cross-platform pack exchange, ZIP64 with over 2,000 synthetic entries and an over-8-MiB manifest, smart replacement, duration filters, artwork repair and language persistence. Android JVM tests cover storage and matching mathematics; lint, APK signatures and 16 KiB native alignment are checked during packaging. The Android widget and playback have not yet been verified on a physical device. Mobile screenshots are desktop-rendered responsive layout checks, not device captures.
 
 ## Project layout
 

@@ -1,0 +1,5 @@
+const fs=require('node:fs/promises');const path=require('node:path');
+const directories=new Map();
+async function sidecar(file){const directory=path.dirname(file);let entries;try{const stat=await fs.stat(directory),cached=directories.get(directory);if(cached?.modified===stat.mtimeMs)entries=cached.entries;else{entries=new Map((await fs.readdir(directory)).map(name=>[name.toLocaleLowerCase(),name]));if(directories.size>=32)directories.delete(directories.keys().next().value);directories.set(directory,{modified:stat.mtimeMs,entries});}}catch{return null;}
+ const stem=path.basename(file,path.extname(file)).toLocaleLowerCase();for(const name of [stem,'cover','folder','front'])for(const ext of ['jpg','jpeg','png','webp']){const actual=entries.get(name+'.'+ext);if(!actual)continue;const full=path.join(directory,actual);try{const stat=await fs.lstat(full);if(!stat.isFile()||stat.isSymbolicLink()||stat.size<=0||stat.size>32*1024**2)continue;return {data:await fs.readFile(full),mime:'image/'+(ext==='jpg'?'jpeg':ext),fileName:actual};}catch{}}return null;}
+module.exports={sidecar};

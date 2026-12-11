@@ -1,4 +1,5 @@
-const {test,before}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const fsp=fs.promises;const path=require('node:path');const {pipeline}=require('node:stream/promises');const yazl=require('yazl');const {Library,sha,settingsPatch}=require('../desktop/library.cjs');const {lanURL}=require('../desktop/network.cjs');
+const {test,before}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const fsp=fs.promises;const path=require('node:path');const {pipeline}=require('node:stream/promises');const yazl=require('yazl');const {Library:Store,sha,settingsPatch}=require('../desktop/library.cjs');const {lanURL}=require('../desktop/network.cjs');
+class Library extends Store{constructor(root,options){super(root,options);this.mutate('settings',{importMinDuration:0,importSkipUnknown:false});}}
 const root=path.resolve(__dirname,'../artifacts/testdata'),fixtures=path.resolve(__dirname,'../artifacts/fixtures');let counter=0;
 before(async()=>{await fsp.mkdir(root,{recursive:true});});
 async function lib(name){return new Library(await fsp.mkdtemp(path.join(root,name+'-')));}

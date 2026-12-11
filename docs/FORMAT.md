@@ -1,6 +1,6 @@
 # AURA Pack v1
 
-Extension: `.aurapack`. MIME: `application/x-aurapack`. A UTF-8 ZIP container. Entries are exactly `manifest.json` and one `audio/<sha256>.<extension>` per unique track. Windows exports DEFLATE entries at level 1 for compatibility with Android/Java ZipInputStream. No lossy audio transcoding occurs.
+Extension: `.aurapack`. MIME: `application/x-aurapack`. A UTF-8 ZIP/ZIP64 container. Entries are exactly `manifest.json` and one `audio/<sha256>.<extension>` per unique track. Windows exports ZIP64 with DEFLATE entries at level 1. Android supports ZIP64 input and emits ZIP64 structures automatically when required. No lossy audio transcoding occurs.
 
 ```json
 {
@@ -19,9 +19,9 @@ Extension: `.aurapack`. MIME: `application/x-aurapack`. A UTF-8 ZIP container. E
     "favorite": false, "plays": 0, "added": 1797010000000, "lastPlayed": 0,
     "note": "Optional application note",
     "cover": "data:image/jpeg;base64,...",
-    "source": "https://archive.org/details/identifier",
-    "license": "https://creativecommons.org/licenses/by/4.0/",
-    "onlineLink": "aura://archive/identifier?file=track.flac"
+    "coverLarge": "data:image/jpeg;base64,...",
+    "source": "Local import",
+    "license": ""
   }],
   "playlists": [{
     "id": "sender-local-uuid",
@@ -33,8 +33,10 @@ Extension: `.aurapack`. MIME: `application/x-aurapack`. A UTF-8 ZIP container. E
 
 The displayed placeholder hashes above are illustrative, not valid importable tracks. Times are Unix milliseconds, duration seconds, bitrate bits/second. Playlist order is significant. Local playlist UUIDs are regenerated on receipt; tracks deduplicate by content hash. Existing recipient metadata is preserved when a matching recording is already present.
 
-Limits: 2 GiB archive and actual expanded content; 512 MiB/track; 2000 tracks; 2000 playlists; 20000 references/playlist; 8 MiB manifest; base64 cover under 1.5 million characters; title/artist/album/genre under 500 characters, note under 5000. JPEG/PNG/WebP data URLs only. Manifest first is recommended but not required. No directories, traversal components, encrypted entries, extra files or duplicate entry names are accepted. Each declared file must exactly match its hash, extension/path and byte size. Playlist references must point into the same pack.
+AURA 0.3 has no fixed package-size, track-count, playlist-reference or manifest-size quota. Numeric representation, available memory, free storage and messenger limits still apply. Application text fields retain their editor validation; cached cover images may be resized. Older AURA versions can reject packages exceeding their former quotas.
+
+JPEG/PNG/WebP data URLs are accepted for covers. `cover` contains the list thumbnail and optional `coverLarge` contains the full-screen image; both are embedded bytes associated with the track `id`. Older readers ignore `coverLarge` and still receive the thumbnail. No external image path or server is required after import. Manifest first is recommended but not required. No directories, traversal components, encrypted entries, extra files or duplicate entry names are accepted. Each declared audio file must exactly match its hash, extension/path and byte size. Playlist references must point into the same pack. Receiver import preferences can exclude tracks by duration or format; their references are removed from imported playlists. Existing recordings are preserved.
 
 Validation/extraction happens in a staging directory. Metadata is committed only after all tracks and lists validate. Staging content is removed after failure. SHA-256 protects byte integrity; it is not an author signature.
 
-`aura://archive/<identifier>` opens a public album; optional `file` is URL-encoded and highlights a particular recording. The sender does not embed download commands or credentials. Opening asks before network access. `aura://library?url=<LAN server>&token=<key>` fills the connection form; it never downloads automatically. Library links contain the server key and are not written into music packages.
+`aura://library?url=<LAN server>&token=<key>` fills the connection form; it never downloads automatically. Library links contain the server key and are not written into music packages. No online music catalogue or archive links are provided.
