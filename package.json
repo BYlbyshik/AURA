@@ -1,0 +1,116 @@
+{
+  "name": "aura-offline",
+  "version": "0.2.0",
+  "description": "AURA — offline music, beautifully local",
+  "author": "AURA",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "build:windows": "electron-builder --win portable nsis --x64",
+    "verify:ui": "node tools/verify-ui.cjs"
+  },
+  "dependencies": {
+    "music-metadata": "13.3.0",
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1",
+    "ffmpeg-static": "5.3.0"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.58.2"
+  },
+  "build": {
+    "appId": "app.aura.music",
+    "productName": "AURA",
+    "artifactName": "AURA-${version}-Windows-x64.${ext}",
+    "directories": {
+      "output": "artifacts/windows",
+      "buildResources": "assets"
+    },
+    "files": [
+      "desktop/**",
+      "ui/**",
+      "package.json",
+      "LICENSE",
+      "THIRD_PARTY.md",
+      "assets/**",
+      "licenses/**"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/ffmpeg.exe"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ],
+      "icon": "assets/aura.ico",
+      "signAndEditExecutable": true
+    },
+    "fileAssociations": [
+      {
+        "ext": "aurapack",
+        "name": "AURA Music Package",
+        "role": "Editor",
+        "mimeType": "application/x-aurapack"
+      },
+      {
+        "ext": [
+          "mp3",
+          "flac",
+          "wav",
+          "m4a",
+          "aac",
+          "ogg",
+          "opus",
+          "aiff",
+          "aif",
+          "alac",
+          "ape",
+          "wv",
+          "dsf",
+          "dff",
+          "mka",
+          "wma",
+          "ac3",
+          "amr",
+          "mp2",
+          "tak",
+          "tta"
+        ],
+        "name": "Audio file",
+        "role": "Viewer",
+        "mimeType": "audio/*"
+      }
+    ],
+    "protocols": [
+      {
+        "name": "AURA Music Links",
+        "schemes": [
+          "aura"
+        ]
+      }
+    ],
+    "portable": {
+      "requestExecutionLevel": "user",
+      "artifactName": "AURA-${version}-Windows-x64-Portable.exe"
+    },
+    "nsis": {
+      "artifactName": "AURA-${version}-Windows-x64-Setup.exe",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "electronDist": "node_modules/electron/dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BYlbyshik/AURA.git"
+  },
+  "homepage": "https://github.com/BYlbyshik/AURA",
+  "license": "GPL-3.0-or-later"
+}

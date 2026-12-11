@@ -1,0 +1,2 @@
+const {parentPort}=require('node:worker_threads');const {readMetadata}=require('./metadata.cjs');const {prepareArtwork}=require('./artwork.cjs');
+parentPort.on('message',async({id,file})=>{try{const result=await readMetadata(file);if(result.picture)try{result.picture=await prepareArtwork(result.picture.data);}catch(e){result.details.artworkWarning=e.message;result.picture=null;}parentPort.postMessage({id,result});}catch(e){parentPort.postMessage({id,error:e.message});}});
