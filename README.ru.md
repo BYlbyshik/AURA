@@ -57,3 +57,13 @@ npm.cmd run verify:ui
 Сохраните `.build-cache/signing` отдельно: ключ нужен для обновления APK. Он исключён из Git и исходного архива.
 
 [English documentation](README.md) · [Компоненты и лицензии](THIRD_PARTY.md)
+
+---
+
+### 🍪 На печеньки разработчику
+
+Если вам нравится AURA, можно поддержать разработку и купить мне печеньки. Спасибо!
+
+| Способ | Адрес |
+| --- | --- |
+| Bitcoin (BTC) | `bc1qm43lfll2fm088jhnnaa37p48zxxc5dvuakzteu` |

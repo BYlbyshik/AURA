@@ -114,3 +114,13 @@ licenses/      Third-party notices and licence texts
 ## Contributing and licence
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). AURA's application source is licensed under [GPL-3.0-or-later](LICENSE). Runtime components retain their own licences; see [THIRD_PARTY.md](THIRD_PARTY.md). No commercial recordings or personal library data are included in this repository.
+
+---
+
+### 🍪 Buy me some cookies
+
+If you enjoy AURA, you can buy me some cookies. Thank you for your support!
+
+| Method | Address |
+| --- | --- |
+| Bitcoin (BTC) | `bc1qm43lfll2fm088jhnnaa37p48zxxc5dvuakzteu` |
