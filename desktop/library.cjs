@@ -11,7 +11,7 @@ const yazl = require('yazl');
 const AUDIO = new Set('mp3 flac wav wave m4a aac ogg opus aiff aif alac ape wv dsf dff mka wma ac3 amr mp2 tak tta'.split(' '));
 // These are numeric representation bounds, not product quotas. ZIP64 is supported.
 const MAX_FILE = Number.MAX_SAFE_INTEGER, MAX_PACK = Number.MAX_SAFE_INTEGER, MAX_ITEMS = Number.MAX_SAFE_INTEGER-1, MAX_MANIFEST = Number.MAX_SAFE_INTEGER;
-const defaults = () => ({ volume: 0.8, eqEnabled: false, eq: Array(10).fill(0), preamp: -3, speed: 1, theme: 'dark', accent: '#b89aff', visualizer: 'bars', motion: true, repeat: 'all', shuffle: false, remember: true, sleepMinutes: 0, hostEnabled: false, hostPort: 8787, waveSource: 'all', waveMode: 'balanced', visualPalette: 'prism', visualIntensity: 1, smartImport: true, language: 'ru', onboardingVersion: 0, importMinDuration: 30, importSkipUnknown: true, importLosslessOnly: false, preferQuality: true });
+const defaults = () => ({ volume: 0.8, eqEnabled: false, eq: Array(10).fill(0), preamp: -3, speed: 1, theme: 'dark', accent: '#b89aff', visualizer: 'bars', motion: true, repeat: 'all', shuffle: false, remember: true, sleepMinutes: 0, hostEnabled: false, hostPort: 8787, waveSource: 'all', waveMode: 'balanced', visualPalette: 'prism', visualIntensity: 1, visualResponse: 'reactive', smartImport: true, language: 'ru', onboardingVersion: 0, importMinDuration: 30, importSkipUnknown: true, importLosslessOnly: false, preferQuality: true });
 const sha = async file => { const h = crypto.createHash('sha256'); for await (const b of fs.createReadStream(file)) h.update(b); return h.digest('hex'); };
 const cleanText = (v, max = 500) => typeof v === 'string' ? v.slice(0, max) : '';
 function safeTrack(t) {
@@ -38,6 +38,7 @@ function settingsPatch(s = {}) {
   if ('onboardingVersion' in o) o.onboardingVersion=o.onboardingVersion===1?1:0;
   if (o.theme && !['dark','light'].includes(o.theme)) delete o.theme;
   if (o.repeat && !['off','all','one'].includes(o.repeat)) delete o.repeat;
+  if ('visualResponse' in o && !['reactive','ambient'].includes(o.visualResponse)) delete o.visualResponse;
   if (o.visualizer && !['orbit','bars','ribbon','off'].includes(o.visualizer)) delete o.visualizer;
   if (o.accent && !/^#[a-fA-F0-9]{6}$/.test(o.accent)) delete o.accent;
   return o;

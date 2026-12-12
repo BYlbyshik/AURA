@@ -19,7 +19,7 @@ input[type=range]:focus{outline:none}.eq-band input[type=range]{appearance:none;
 .room-art-stage .room-vinyl{width:52%;margin:0}
 @media(max-width:650px){.room-art-stage{width:min(calc(100vw - 34px),max(260px,calc(100dvh - 420px)))}}
 
-.server-status{position:relative;margin-top:24px;padding:24px 18px;border:1px solid #b89aff30;border-radius:22px;background:radial-gradient(ellipse at 10% 0%,#a995ff1c,transparent 70%);text-align:center;animation:panel-in .25s ease-out}
+.server-status{position:relative;margin-top:24px;padding:24px 18px;border:1px solid #b89aff30;border-radius:22px;background:radial-gradient(ellipse at 10% 0%,#a995ff1c,transparent 70%);text-align:center;}
 .server-signal{height:42px;display:flex;align-items:center;justify-content:center;gap:5px;margin-bottom:12px;color:#8ce4df}
 .server-signal i{width:5px;height:12px;border-radius:5px;background:linear-gradient(#8cecff,#cd9aff);transform-origin:center;opacity:.7}
 .server-signal i:nth-child(2n){height:24px}.server-signal i:nth-child(3){height:34px}
@@ -33,3 +33,5 @@ body.reduced .server-signal i,body.reduced .sync-meter span{animation:none}
 .room-art-stage::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;border-radius:50%;background:radial-gradient(circle,#b181ff18 0%,#77dfff08 40%,transparent 68%)}
 .room-stage{padding-top:0;padding-bottom:24px}
 .room-caption h1{margin-top:0}
+
+.sync-bytes{min-height:1.5em;line-height:1.5;white-space:nowrap}

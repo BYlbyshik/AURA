@@ -18,6 +18,7 @@
 Import audio from your device, keep the original bytes, and listen without an account or a connection. AURA has no online music catalogue, ads, analytics or subscription. Network access is used only when you explicitly connect to your own local AURA server.
 
 - **My Wave:** shuffle your collection, favourites or a playlist, with random, balanced and less-played modes.
+- **Visual response:** choose music-reactive or ambient animation in Settings. Android reactive mode uses only AURA’s audio session and requests the system audio permission when enabled; ambient mode needs no permission. If the device cannot supply spectrum data, the ambient animation remains available.
 - **A listening room:** artwork, a coloured spectrum, gentle motion and direct playback controls. Visual styles, palettes and intensity are adjustable; motion can be disabled.
 - **Sound controls:** a real ten-band equalizer, preamp, presets, playback speed, repeat, sleep timer and a saved queue.
 - **A detailed collection:** embedded or neighbouring JPG/PNG/WebP artwork, original file tags, genres, styles and technical information. Personal edits stay in AURA; source files are not rewritten.
@@ -41,7 +42,7 @@ The first launch walks through language, effects and library preferences, then o
 ![First-time setup in English](docs/screenshots/onboarding.png)
 
 
-Android 0.3.2 fixes the Share tab failing to open. Install the APK over the existing app to preserve your collection. [Android hotfix](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.2) · [Windows 0.3.1](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.1).
+AURA 0.3.3 stops download-progress flicker on Android and Windows. The transfer card stays in place while only the bar and byte counter update. [Download the current release](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.3). Install updates over the existing app to preserve your collection.
 
 Use the packages attached to a published release, or build them yourself:
 

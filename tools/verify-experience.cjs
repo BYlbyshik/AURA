@@ -1,6 +1,6 @@
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{chromium}=require('playwright-core');
 const {Library}=require('../desktop/library.cjs'),{createLanServer}=require('../desktop/lan-server.cjs');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/verification'),screens=path.join(root,'docs/telegram/ru');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/verification'),screens=process.env.AURA_SCREENSHOT_DIR||path.join(root,'docs/telegram/ru');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  await fs.mkdir(screens,{recursive:true});const profile=await fs.mkdtemp(path.join(out,'experience-')),remote=new Library(path.join(profile,'remote'));

@@ -10,6 +10,7 @@ import java.util.concurrent.Executors;
 public final class AuraApp extends Application {
     public static AuraApp instance;
     public Library library;
+    public volatile boolean visualActive=false,uiVisible=false;
     public Exception loadError;
     public final ExecutorService control=Executors.newSingleThreadExecutor();
     public final ExecutorService worker=Executors.newSingleThreadExecutor();

@@ -53,4 +53,14 @@ public class LibraryTest {
   String activity=new String(Files.readAllBytes(new File(project,"android/app/src/main/java/app/aura/music/MainActivity.java").toPath()),StandardCharsets.UTF_8);assertTrue("Activity must use the tested asset policy",activity.contains("if(!UiAssets.allows(name))return blocked();"));
   for(String name:new String[]{"../library.sqlite","/server-ui.js","server-ui.js/extra","unknown.js","file:///data/local/tmp/test"})assertFalse(UiAssets.allows(name));
  }
+
+ @Test public void spectrumTracksRealFftEnergyAndFrequency() {
+  byte[] silence=new byte[1024],quiet=new byte[1024],loud=new byte[1024],negative=new byte[1024];quiet[32]=8;loud[32]=80;negative[32]=-80;
+  int[] zero=SpectrumMath.bands(silence,48000000),low=SpectrumMath.bands(quiet,48000000),high=SpectrumMath.bands(loud,48000000);int max=0,quietMax=0,peak=-1;
+  for(int i=0;i<72;i++){assertEquals(0,zero[i]);assertTrue(high[i]>=0&&high[i]<=255);quietMax=Math.max(quietMax,low[i]);if(high[i]>max){max=high[i];peak=i;}}
+  assertTrue(max>quietMax*1.5);double hz=35*Math.pow(16000.0/35,(peak+.5)/72);assertTrue(hz>600&&hz<1000);assertArrayEquals(high,SpectrumMath.bands(negative,48000000));assertArrayEquals(new int[72],SpectrumMath.bands(null,0));
+ }
+ @Test public void visualResponseChoicePersistsAndRejectsUnknownModes() throws Exception {
+  File root=dir();Library l=new Library(new File(root,"library"));assertEquals("ambient",l.settings().getString("visualResponse"));l.mutate("settings",new JSONObject().put("visualResponse","reactive"));assertEquals("reactive",l.settings().getString("visualResponse"));l.mutate("settings",new JSONObject().put("visualResponse","not-a-mode"));assertEquals("reactive",l.settings().getString("visualResponse"));assertEquals("reactive",new Library(l.root).settings().getString("visualResponse"));
+ }
 }

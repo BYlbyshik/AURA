@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.3
+
+- Add reactive and ambient visual modes to Settings, preserving the existing desktop audio response and Android ambient default.
+- Feed Android visuals from AURA’s own audio session when explicitly enabled and permitted. Release capture when the visual screen is hidden, paused or disabled.
+
+- Stop transfer-progress flicker on Android and Windows by keeping the status card, signal animation, progress meter and byte counter in place between updates.
+- Coalesce byte updates to at most four paints per second, with immediate stage changes and completion updates.
+- Reserve space for the byte counter so starting a download does not shift the layout or scroll position.
+- Verify rapid progress bursts, stable DOM nodes, unknown-to-known totals and cancellation of pending paints when saving begins.
+
 ## 0.3.2
 
 Android hotfix:
