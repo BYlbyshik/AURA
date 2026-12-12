@@ -39,7 +39,7 @@ androidUi=json.loads((V/'android-ui-results.json').read_text(encoding='utf-8'));
 source=A/f'AURA-{VERSION}-Source.zip'
 files=[R/'.gitattributes',R/'package.json',R/'package-lock.json',R/'LICENSE',R/'THIRD_PARTY.md',R/'README.ru.md',R/'README.md',R/'CHANGELOG.md',R/'CONTRIBUTING.md',R/'.gitignore']
 for directory in ['ui','desktop','assets','licenses','docs','tests']:
- files.extend(p for p in (R/directory).rglob('*') if p.is_file())
+ files.extend(p for p in (R/directory).rglob('*') if p.is_file() and not p.relative_to(R).as_posix().startswith('docs/telegram/'))
 for name in ['build-windows.ps1','build-android.ps1','prepare_android.py','create-assets.py','verify-ui.cjs','verify-package.cjs','verify-localization.cjs','verify-experience.cjs','verify-android-ui.cjs','verify-library-scale.cjs','package-release.py']:
  files.append(R/'tools'/name)
 for name in ['settings.gradle.kts','build.gradle.kts','gradle.properties','app/build.gradle.kts']:

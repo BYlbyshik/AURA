@@ -11,7 +11,6 @@
 
 ![AURA listening room](docs/screenshots/listening.png)
 
-[Russian screenshots for Telegram](docs/telegram/README.md)
 
 ## A library that stays yours
 

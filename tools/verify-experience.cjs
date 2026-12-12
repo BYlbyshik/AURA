@@ -1,6 +1,6 @@
 const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict'),{spawn}=require('node:child_process'),{chromium}=require('playwright-core');
 const {Library}=require('../desktop/library.cjs'),{createLanServer}=require('../desktop/lan-server.cjs');
-const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/verification'),screens=process.env.AURA_SCREENSHOT_DIR||path.join(root,'docs/telegram/ru');
+const root=path.resolve(__dirname,'..'),out=path.join(root,'artifacts/verification'),screens=process.env.AURA_SCREENSHOT_DIR||path.join(out,'screenshots-ru');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
  await fs.mkdir(screens,{recursive:true});const profile=await fs.mkdtemp(path.join(out,'experience-')),remote=new Library(path.join(profile,'remote'));
@@ -35,7 +35,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await page.locator('[data-act=serverPreview]').click();await page.waitForFunction(()=>serverSession?.phase==='ready');assert.equal(await page.evaluate(()=>serverSession.missing.length),0);await page.locator('[data-act=serverDownload]').click();await page.waitForFunction(()=>serverSession?.phase==='done');assert.equal(await page.evaluate(()=>state.playlists.length),playlists);assert.equal(requests.filter(r=>r==='POST /v1/bundle').length,transfers);
   pass('One address, no key: compare, download missing audio, restore full playlists and repeat without redundant transfers or identical playlists');
   for(const language of ['en','de','fr']){await page.evaluate(async language=>{merge(await run('settings',{language}));serverSession.phase='downloading';serverSession.busy=true;serverSession.current=1024;serverSession.total=4096;render();},language);await sleep(100);const text=await page.locator('.server-panels').innerText();assert.equal(/[А-Яа-яЁё]/.test(text.replace('Свет после полуночи','')),false,text);}
-  pass('Connection, comparison and transfer progress are translated; Russian channel screenshots captured from the running app');assert.deepEqual(errors,[]);
+  pass('Connection, comparison and transfer progress are translated; Local interface screenshots captured from the running app');assert.deepEqual(errors,[]);
   await fs.writeFile(path.join(out,'experience-results.json'),JSON.stringify({passed:true,checks,geometry,errors,phases},null,2));
  }catch(e){if(page){const image=await page.evaluate(()=>window.aura.call('testScreenshot',{width:innerWidth,height:innerHeight})).catch(()=>null);if(image)await fs.writeFile(path.join(out,'experience-failure.png'),Buffer.from(image,'base64'));}throw e;}
  finally{await browser?.close();child.kill();host.closeAllConnections();await new Promise(r=>host.close(r));remote.close();await fs.writeFile(path.join(out,'experience-electron.log'),log);}

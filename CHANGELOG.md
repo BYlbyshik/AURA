@@ -25,7 +25,6 @@ Android hotfix:
 - Simplify LAN sharing to a single address with no access key. Sharing remains explicitly enabled and read-only within the local network.
 - Compare track hashes before transfer and download only missing audio, with animated connection, download and local-save stages.
 - Restore complete playlists without creating identical copies on repeated synchronisation.
-- Add Russian screenshots prepared for Telegram, alongside the English repository screenshots.
 
 ## 0.3.0
 

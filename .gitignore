@@ -38,3 +38,6 @@ tools/*.cjs
 !tools/verify-localization.cjs
 !tools/verify-experience.cjs
 !tools/verify-android-ui.cjs
+
+# Personal channel materials stay outside the public source tree.
+/docs/telegram/
