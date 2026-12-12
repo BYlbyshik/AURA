@@ -43,4 +43,14 @@ public class LibraryTest {
   }}catch(Throwable e){failure.set(e);}});worker.start();
   try{String url="http://127.0.0.1:"+host.getLocalPort();assertTrue(Network.serverLibrary(url,null).getBoolean("selectiveDownload"));File dest=new File(dir(),"selected.aurapack");long[] progress={0,0};Network.serverDownload(url,"",dest,new JSONArray().put("a".repeat(64)),(current,total)->{progress[0]=current;progress[1]=total;});assertEquals(180000,dest.length());assertEquals(dest.length(),progress[0]);assertEquals(dest.length(),progress[1]);assertEquals("a".repeat(64),new JSONObject(selection.get()).getJSONArray("ids").getString(0));worker.join(2000);if(failure.get()!=null)throw new AssertionError(failure.get());}finally{host.close();worker.join(2000);}
  }
+
+ @Test public void webViewAllowsEveryBundledEntryAsset() throws Exception {
+  File project=new File(System.getenv("AURA_PROJECT_ROOT"));
+  String html=new String(Files.readAllBytes(new File(project,"ui/index.html").toPath()),StandardCharsets.UTF_8);
+  java.util.regex.Matcher refs=java.util.regex.Pattern.compile("(?:src|href)=\"([^\"#]+)\"").matcher(html);
+  int count=0;while(refs.find()){String name=refs.group(1);assertTrue("WebView blocks required UI asset: "+name,UiAssets.allows(name));assertTrue("Missing UI asset: "+name,new File(project,"ui/"+name).isFile());count++;}
+  assertTrue(count>=10);assertTrue(UiAssets.allows("index.html"));assertTrue(UiAssets.allows("server-ui.js"));
+  String activity=new String(Files.readAllBytes(new File(project,"android/app/src/main/java/app/aura/music/MainActivity.java").toPath()),StandardCharsets.UTF_8);assertTrue("Activity must use the tested asset policy",activity.contains("if(!UiAssets.allows(name))return blocked();"));
+  for(String name:new String[]{"../library.sqlite","/server-ui.js","server-ui.js/extra","unknown.js","file:///data/local/tmp/test"})assertFalse(UiAssets.allows(name));
+ }
 }

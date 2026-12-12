@@ -41,6 +41,8 @@ The first launch walks through language, effects and library preferences, then o
 ![First-time setup in English](docs/screenshots/onboarding.png)
 
 
+Android 0.3.2 fixes the Share tab failing to open. Install the APK over the existing app to preserve your collection. [Android hotfix](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.2) · [Windows 0.3.1](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.1).
+
 Use the packages attached to a published release, or build them yourself:
 
 | Package | Behaviour |
@@ -96,6 +98,7 @@ The Android build uses SDK 36, Build Tools 36.0.0, Gradle 8.14.3 and AGP 8.13.2.
 npm.cmd run verify:ui
 npm.cmd run verify:languages
 node tools/verify-experience.cjs
+node tools/verify-android-ui.cjs
 node tools/verify-package.cjs
 python tools/package-release.py
 ```

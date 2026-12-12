@@ -1,6 +1,7 @@
 """Verify shipped assets, gather evidence, and create a source-only archive."""
 from pathlib import Path
-import json,struct,hashlib,zipfile,xml.etree.ElementTree as ET,shutil
+import json,struct,hashlib,zipfile,xml.etree.ElementTree as ET,shutil,argparse
+parser=argparse.ArgumentParser();parser.add_argument('--android-only',action='store_true');androidOnly=parser.parse_args().android_only
 R=Path(__file__).resolve().parents[1]
 VERSION=json.loads((R/'package.json').read_text(encoding='utf-8'))['version']
 A=R/'artifacts';V=A/'verification';V.mkdir(exist_ok=True)
@@ -12,7 +13,7 @@ def sha(path):
 apk=A/f'AURA-{VERSION}-Android.apk'
 segments=[]
 with zipfile.ZipFile(apk) as z:
- for name in ['index.html','app.js','style.css','visualizer.js','experience.js','experience.css','logo.svg','i18n.js','locales.js','import-settings.js','onboarding.css']:
+ for name in sorted(p.name for p in (R/'ui').iterdir() if p.is_file()):
   assert z.read('assets/'+name)==(R/'ui'/name).read_bytes(),'Stale APK asset: '+name
  for name in z.namelist():
   if not name.endswith('.so'):continue
@@ -24,31 +25,31 @@ with zipfile.ZipFile(apk) as z:
    segments.append({'library':name,'minLoadSegmentAlignment':min(aligns),'passed':True})
 native=ET.parse(R/'android/app/build/test-results/testReleaseUnitTest/TEST-app.aura.music.LibraryTest.xml').getroot()
 assert native.attrib['failures']=='0' and native.attrib['errors']=='0'
-locales=json.loads((V/'localization-results.json').read_text(encoding='utf-8'));assert locales['passed'] and not locales.get('errors')
-coreLog=(V/'core-tests.log').read_text(encoding='utf-8-sig');import re
-coreCount=int(re.search(r'^# tests (\d+)',coreLog,re.M).group(1));assert re.search(r'^# fail 0$',coreLog,re.M)
-ui=json.loads((V/'ui-results.json').read_text(encoding='utf-8'));assert ui['passed'] and not ui.get('errors')
+coreCount=None;locales=None;ui=None;experience=None
+if not androidOnly:
+ locales=json.loads((V/'localization-results.json').read_text(encoding='utf-8'));assert locales['passed'] and not locales.get('errors')
+ coreLog=(V/'core-tests.log').read_text(encoding='utf-8-sig');import re
+ coreCount=int(re.search(r'^# tests (\d+)',coreLog,re.M).group(1));assert re.search(r'^# fail 0$',coreLog,re.M)
+ ui=json.loads((V/'ui-results.json').read_text(encoding='utf-8'));assert ui['passed'] and not ui.get('errors')
 shutil.copyfile(R/'android/app/build/reports/lint-results-release.html',V/'android-lint.html')
 shutil.copyfile(R/'android/app/build/test-results/testReleaseUnitTest/TEST-app.aura.music.LibraryTest.xml',V/'android-tests.xml')
-experience=json.loads((V/'experience-results.json').read_text(encoding='utf-8'));assert experience['passed'] and not experience['errors']
+if not androidOnly:
+ experience=json.loads((V/'experience-results.json').read_text(encoding='utf-8'));assert experience['passed'] and not experience['errors']
+androidUi=json.loads((V/'android-ui-results.json').read_text(encoding='utf-8'));assert androidUi['passed'] and not androidUi['errors']
 source=A/f'AURA-{VERSION}-Source.zip'
 files=[R/'.gitattributes',R/'package.json',R/'package-lock.json',R/'LICENSE',R/'THIRD_PARTY.md',R/'README.ru.md',R/'README.md',R/'CHANGELOG.md',R/'CONTRIBUTING.md',R/'.gitignore']
 for directory in ['ui','desktop','assets','licenses','docs','tests']:
  files.extend(p for p in (R/directory).rglob('*') if p.is_file())
-for name in ['build-windows.ps1','build-android.ps1','prepare_android.py','create-assets.py','verify-ui.cjs','verify-package.cjs','verify-localization.cjs','verify-experience.cjs','verify-library-scale.cjs','package-release.py']:
+for name in ['build-windows.ps1','build-android.ps1','prepare_android.py','create-assets.py','verify-ui.cjs','verify-package.cjs','verify-localization.cjs','verify-experience.cjs','verify-android-ui.cjs','verify-library-scale.cjs','package-release.py']:
  files.append(R/'tools'/name)
 for name in ['settings.gradle.kts','build.gradle.kts','gradle.properties','app/build.gradle.kts']:
  files.append(R/'android'/name)
 files.extend(p for p in (R/'android/app/src').rglob('*') if p.is_file())
 with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for p in sorted(set(files)):z.write(p,'AURA/'+p.relative_to(R).as_posix())
-telegram=A/f'AURA-{VERSION}-Telegram-RU.zip'
-with zipfile.ZipFile(telegram,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
- for p in sorted((R/'docs/telegram').rglob('*')):
-  if p.is_file():z.write(p,'AURA-Telegram-RU/'+p.relative_to(R/'docs/telegram').as_posix())
-releaseFiles=[apk,A/f'windows/AURA-{VERSION}-Windows-x64-Setup.exe',A/f'windows/AURA-{VERSION}-Windows-x64-Portable.exe',source,telegram]
-report={'version':VERSION,'coreTests':{'passed':coreCount,'failed':0},'androidJVMTests':{'passed':int(native.attrib['tests']),'failed':0},'uiScenarios':ui,'localizationScenarios':locales,'experienceScenarios':experience,'android':{'signature':'v2 verified by apksigner','zipAlignment':'16 KiB verified by zipalign','elf64LoadSegments':segments,'assetsMatchSource':True,'deviceRuntimeTested':False},'windows':{'codeSigned':False},'files':[{'name':p.relative_to(A).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)} for p in releaseFiles]}
+releaseFiles=[apk,source] if androidOnly else [apk,A/f'windows/AURA-{VERSION}-Windows-x64-Setup.exe',A/f'windows/AURA-{VERSION}-Windows-x64-Portable.exe',source]
+report={'version':VERSION,'coreTests':None if androidOnly else {'passed':coreCount,'failed':0},'androidJVMTests':{'passed':int(native.attrib['tests']),'failed':0},'uiScenarios':ui,'localizationScenarios':locales,'experienceScenarios':experience,'androidUIScenarios':androidUi,'android':{'signature':'v2 verified by apksigner','zipAlignment':'16 KiB verified by zipalign','elf64LoadSegments':segments,'assetsMatchSource':True,'deviceRuntimeTested':False},'windows':None if androidOnly else {'codeSigned':False},'files':[{'name':p.relative_to(A).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)} for p in releaseFiles]}
 if (V/'scale-results.json').exists():report['scale']=json.loads((V/'scale-results.json').read_text(encoding='utf-8'))
 (V/'release-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 (A/'SHA256SUMS.txt').write_text('\n'.join(f"{f['sha256']}  {f['name']}" for f in report['files'])+'\n',encoding='utf-8')
-print(json.dumps({'coreTests':coreCount,'androidTests':int(native.attrib['tests']),'uiScenarios':len(ui['results']),'nativeELF64Aligned':len(segments),'files':report['files']},ensure_ascii=False,indent=2))
+print(json.dumps({'coreTests':coreCount,'androidTests':int(native.attrib['tests']),'uiScenarios':None if androidOnly else len(ui['results']),'nativeELF64Aligned':len(segments),'files':report['files']},ensure_ascii=False,indent=2))

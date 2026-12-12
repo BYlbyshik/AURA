@@ -37,3 +37,4 @@ tools/*.cjs
 !tools/verify-library-scale.cjs
 !tools/verify-localization.cjs
 !tools/verify-experience.cjs
+!tools/verify-android-ui.cjs

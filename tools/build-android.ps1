@@ -39,9 +39,9 @@ if (!(Test-Path -LiteralPath $auraGradle)) {
 }
 & $auraGradle -p "$auraRoot\android" --console=plain assembleRelease testReleaseUnitTest lintRelease
 if ($LASTEXITCODE -ne 0) { throw 'Android build or verification failed' }
-Copy-Item -LiteralPath "$auraRoot\android\app\build\outputs\apk\release\app-release.apk" -Destination "$auraRoot\artifacts\AURA-0.3.1-Android.apk" -Force
-& "$env:ANDROID_HOME\build-tools\36.0.0\apksigner.bat" verify --verbose "$auraRoot\artifacts\AURA-0.3.1-Android.apk"
+Copy-Item -LiteralPath "$auraRoot\android\app\build\outputs\apk\release\app-release.apk" -Destination "$auraRoot\artifacts\AURA-0.3.2-Android.apk" -Force
+& "$env:ANDROID_HOME\build-tools\36.0.0\apksigner.bat" verify --verbose "$auraRoot\artifacts\AURA-0.3.2-Android.apk"
 if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed' }
-& "$env:ANDROID_HOME\build-tools\36.0.0\zipalign.exe" -c -P 16 -v 4 "$auraRoot\artifacts\AURA-0.3.1-Android.apk"
+& "$env:ANDROID_HOME\build-tools\36.0.0\zipalign.exe" -c -P 16 -v 4 "$auraRoot\artifacts\AURA-0.3.2-Android.apk"
 if ($LASTEXITCODE -ne 0) { throw 'APK 16KB alignment verification failed' }
 Write-Output 'Android release built, tests passed, signature and 16KB alignment verified.'

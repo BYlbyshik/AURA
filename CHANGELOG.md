@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.2
+
+Android hotfix:
+
+- Fix the Share tab failing to open: the offline WebView blocked the bundled `server-ui.js` module.
+- Centralise the Android UI asset policy and verify that every script and stylesheet referenced by the entry page is both bundled and permitted.
+- Keep local-only asset restrictions and the existing library data unchanged.
+
 ## 0.3.1
 
 - Give the radial spectrum its own responsive field and fit all rays together, preserving peak proportions without flat clipping edges.
