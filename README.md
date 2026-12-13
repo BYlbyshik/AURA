@@ -42,7 +42,7 @@ The first launch walks through language, effects and library preferences, then o
 ![First-time setup in English](docs/screenshots/onboarding.png)
 
 
-AURA 0.3.5 adds saved library sorting for music and audiobooks, with numeric chapter order and stable shuffle. [Download the current release](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install this version once to enable future update checks. Install updates over the existing app to preserve your collection.
+**Windows 0.3.6 fixes update installation and restart.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.6); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair. Android remains at [0.3.5](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install over the existing app to preserve your collection.
 
 Use the packages attached to a published release, or build them yourself:
 

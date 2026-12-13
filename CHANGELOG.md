@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.6
+
+Windows update hotfix; Android remains at 0.3.5.
+
+- Replace the PowerShell installer script with a small Windows executable, avoiding PowerShell module and detached-console failures.
+- Require helper acknowledgement before closing AURA; show a retryable error when the helper cannot start.
+- Wait for the old process and portable launcher, verify the installed version and preserve custom installation directories.
+- Stage and verify portable replacements on the destination disk, with rollback if post-install verification fails.
+- Ensure the old application exits after saving data and accepting the update handoff.
+
 ## 0.3.5
 
 - Add a Shuffle / Sort library button with saved author, album/book, title, chapter number and ascending/descending order.

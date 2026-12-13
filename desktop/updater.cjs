@@ -21,19 +21,11 @@ async function downloadVerified(info,dest,fetcher=fetch,progress=()=>{}){
  await handle.sync();await handle.close();handle=null;if(current!==info.size||hash.digest('hex')!==info.sha256)throw Error('Контрольная сумма обновления не совпала');await fsp.rename(partial,dest);return dest;
  }catch(e){if(handle)await handle.close();await fsp.rm(partial,{force:true});throw e;}
 }
-const APPLY_SCRIPT=`param([int]$ParentId,[string]$Download,[string]$ExpectedHash,[string]$AppExe,[string]$PortableTarget,[switch]$Relaunch)
-$ErrorActionPreference='Stop'
-try { $deadline=[DateTime]::UtcNow.AddMinutes(2); while(Get-Process -Id $ParentId -ErrorAction SilentlyContinue) { if([DateTime]::UtcNow -gt $deadline) { throw 'Application did not exit' }; Start-Sleep -Milliseconds 300 }; if ((Get-FileHash -LiteralPath $Download -Algorithm SHA256).Hash.ToLowerInvariant() -ne $ExpectedHash) { throw 'Update checksum mismatch' }
-if ($PortableTarget) { if ([IO.Path]::GetExtension($PortableTarget) -ne '.exe' -or ![IO.Path]::IsPathRooted($PortableTarget)) { throw 'Invalid portable target' }; Move-Item -LiteralPath $Download -Destination $PortableTarget -Force; $AppExe=$PortableTarget }
-else { $installer=Start-Process -FilePath $Download -ArgumentList '/S' -WindowStyle Hidden -Wait -PassThru; if ($installer.ExitCode -ne 0) { throw 'Installer failed' } }
-if ($Relaunch) { Start-Process -FilePath $AppExe }
-} catch { $_.Exception.Message | Set-Content -LiteralPath (Join-Path (Split-Path $Download -Parent) 'install-error.txt'); exit 1 }
-`;
 class UpdateManager {
- constructor({root,version,portableTarget='',packaged=false,enabled=()=>true,onState=()=>{},fetcher=fetch,launcher=spawn}){this.root=path.join(root,'updates');this.version=version;this.kind=portableTarget?'portable':'setup';this.portableTarget=portableTarget;this.packaged=packaged;this.enabled=enabled;this.onState=onState;this.fetcher=fetcher;this.launcher=launcher;this.state={phase:'idle',currentVersion:version};this.busy=false;this.ready=null;this.lastCheck=0;this.launched=false;this.failedInstall=false;}
- snapshot(){return {...this.state};}
+ constructor({root,version,portableTarget='',appExe=process.execPath,packaged=false,enabled=()=>true,onState=()=>{},fetcher=fetch,launcher=spawn}){this.root=path.join(root,'updates');this.version=version;this.kind=portableTarget?'portable':'setup';this.portableTarget=portableTarget;this.appExe=appExe;this.packaged=packaged;this.enabled=enabled;this.onState=onState;this.fetcher=fetcher;this.launcher=launcher;this.state={phase:'idle',currentVersion:version};this.busy=false;this.ready=null;this.lastCheck=0;this.launched=false;this.failedInstall=false;}
+ snapshot(){return {...this.state,canInstall:!!this.ready};}
  publish(p){Object.assign(this.state,p);this.onState(this.snapshot());return this.snapshot();}
- async init(){await fsp.mkdir(this.root,{recursive:true});for(const name of await fsp.readdir(this.root)){const m=/^AURA-(\d+\.\d+\.\d+)-Windows-x64-(Setup|Portable)\.exe$/.exec(name);if(m&&compareVersion(m[1],this.version)<=0)await fsp.rm(path.join(this.root,name),{force:true}).catch(()=>{});}try{const saved=JSON.parse(await fsp.readFile(path.join(this.root,'state.json'),'utf8'));this.lastCheck=saved.kind===this.kind?saved.lastCheck||0:0;this.failedInstall=fs.existsSync(path.join(this.root,'install-error.txt'));const r=saved.ready;if(r&&versionParts(r.version)&&compareVersion(r.version,this.version)>0&&r.name===`AURA-${r.version}-${this.kind==='portable'?'Windows-x64-Portable.exe':'Windows-x64-Setup.exe'}`&&/^[a-f0-9]{64}$/.test(r.sha256)){const file=path.join(this.root,r.name);if((await fsp.stat(file)).size===r.size&&await hashFile(file)===r.sha256){this.ready=r;this.publish({phase:'ready',version:r.version,current:r.size,total:r.size});}}}catch{}return this.snapshot();}
+ async init(){await fsp.mkdir(this.root,{recursive:true});for(const name of await fsp.readdir(this.root)){const m=/^AURA-(\d+\.\d+\.\d+)-Windows-x64-(Setup|Portable)\.exe$/.exec(name);if(m&&compareVersion(m[1],this.version)<=0)await fsp.rm(path.join(this.root,name),{force:true}).catch(()=>{});}try{const saved=JSON.parse(await fsp.readFile(path.join(this.root,'state.json'),'utf8'));this.lastCheck=saved.kind===this.kind?saved.lastCheck||0:0;this.failedInstall=fs.existsSync(path.join(this.root,'install-error.txt'));const r=saved.ready;if(r&&versionParts(r.version)&&compareVersion(r.version,this.version)>0&&r.name===`AURA-${r.version}-${this.kind==='portable'?'Windows-x64-Portable.exe':'Windows-x64-Setup.exe'}`&&/^[a-f0-9]{64}$/.test(r.sha256)){const file=path.join(this.root,r.name);if((await fsp.stat(file)).size===r.size&&await hashFile(file)===r.sha256){this.ready=r;this.publish({phase:this.failedInstall?'error':'ready',error:this.failedInstall?await fsp.readFile(path.join(this.root,'install-error.txt'),'utf8'):null,version:r.version,current:r.size,total:r.size});}}}catch{}return this.snapshot();}
  async save(){const temp=path.join(this.root,'state.json.tmp');await fsp.writeFile(temp,JSON.stringify({kind:this.kind,lastCheck:this.lastCheck,ready:this.ready}));await fsp.rename(temp,path.join(this.root,'state.json'));}
  start(){this.timer=setTimeout(()=>this.autoCheck(),8000);this.timer.unref?.();this.interval=setInterval(()=>this.autoCheck(),12*60*60*1000);this.interval.unref?.();}
  stop(){clearTimeout(this.timer);clearInterval(this.interval);}
@@ -41,6 +33,28 @@ class UpdateManager {
  async check(automatic=false){if(this.busy)return this.snapshot();this.busy=true;this.publish({phase:'checking',error:null});try{const r=await trustedFetch(this.fetcher,API,AbortSignal.timeout(20000)),text=await r.text();if(text.length>2000000)throw Error('Неверный ответ GitHub');const info=selectRelease(JSON.parse(text),this.version,this.kind);this.lastCheck=Date.now();if(info){this.info=info;this.state.version=info.version;this.publish({phase:this.ready?.version===info.version?'ready':'available',version:info.version,total:info.size,current:0});}else{this.state.version=this.ready?.version;this.publish({phase:this.ready?'ready':'latest'});}await this.save();}catch(e){this.lastCheck=Date.now()-12*60*60*1000+15*60*1000;this.publish({phase:this.ready?'ready':'error',error:e.message});await this.save().catch(()=>{});}finally{this.busy=false;}if(automatic&&this.enabled()&&this.state.phase==='available')return this.download();return this.snapshot();}
  async download(){if(this.busy)return this.snapshot();const info=this.info;if(!info){if(this.ready)return this.snapshot();throw Error('Сначала проверьте обновления');}this.busy=true;this.publish({phase:'downloading',version:info.version,current:0,total:info.size,error:null});try{await downloadVerified(info,path.join(this.root,info.name),this.fetcher,(current,total)=>this.publish({current,total}));this.ready=info;this.failedInstall=false;await fsp.rm(path.join(this.root,'install-error.txt'),{force:true});await this.save();this.publish({phase:'ready'});}catch(e){this.publish({phase:'error',error:e.message});}finally{this.busy=false;}return this.snapshot();}
  canApply(){return !!this.ready&&this.packaged&&!this.launched;}
- async launch(relaunch=false){if(!this.canApply())throw Error('Обновление ещё не готово');const file=path.join(this.root,this.ready.name);if(await hashFile(file)!==this.ready.sha256)throw Error('Контрольная сумма обновления не совпала');const script=path.join(this.root,'apply-update.ps1');await fsp.writeFile(script,APPLY_SCRIPT);const args=['-NoProfile','-ExecutionPolicy','Bypass','-File',script,'-ParentId',String(process.pid),'-Download',file,'-ExpectedHash',this.ready.sha256,'-AppExe',process.execPath];if(this.portableTarget)args.push('-PortableTarget',this.portableTarget);if(relaunch)args.push('-Relaunch');await fsp.rm(path.join(this.root,'install-error.txt'),{force:true});this.failedInstall=false;const powershell=path.join(process.env.SystemRoot||'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe');const child=this.launcher(powershell,args,{detached:true,windowsHide:true,stdio:'ignore'});if(typeof child.once==='function')await new Promise((resolve,reject)=>{child.once('spawn',resolve);child.once('error',reject);});child.unref();this.launched=true;}
+ async launch(relaunch=false){
+  if(!this.canApply())throw Error('Обновление ещё не готово');
+  const file=path.join(this.root,this.ready.name);this.publish({phase:'verifying',error:null});
+  try{
+   if(await hashFile(file)!==this.ready.sha256)throw Error('Контрольная сумма обновления не совпала');
+   const helper=path.join(__dirname,'update-helper.exe').replace('app.asar'+path.sep,'app.asar.unpacked'+path.sep),status=path.join(this.root,'apply-'+crypto.randomUUID()+'.json');
+   const args=['-ParentId',String(process.pid),'-Download',file,'-ExpectedHash',this.ready.sha256,'-ExpectedVersion',this.ready.version,'-AppExe',this.appExe,'-StatusFile',status];
+   if(this.portableTarget)args.push('-PortableTarget',this.portableTarget);if(relaunch)args.push('-Relaunch');
+   await fsp.rm(path.join(this.root,'install-error.txt'),{force:true});this.failedInstall=false;
+   const child=this.launcher(helper,args,{detached:true,windowsHide:true,stdio:'ignore'});let childError=null,exitCode=null;
+   child.once?.('error',e=>{childError=e;});child.once?.('exit',code=>{exitCode=code;});
+   const deadline=Date.now()+15000;let acknowledged=false;
+   while(Date.now()<deadline){
+    if(childError)throw childError;
+    try{const state=JSON.parse(await fsp.readFile(status,'utf8'));if(state.phase==='waiting'){acknowledged=true;break;}if(state.phase==='error')throw Error(state.message||'Update helper failed');}catch(e){if(e.code!=='ENOENT'&&!(e instanceof SyntaxError))throw e;}
+    if(exitCode!==null)throw Error('Update helper exited before accepting the update: '+exitCode);
+    await new Promise(resolve=>setTimeout(resolve,100));
+   }
+   if(!acknowledged)throw Error('Помощник обновления не запустился. Приложение остаётся открытым.');
+   child.unref();this.launched=true;this.publish({phase:'ready',installing:true});return {status};
+  }catch(e){this.failedInstall=true;await fsp.writeFile(path.join(this.root,'install-error.txt'),e.message).catch(()=>{});this.publish({phase:'error',error:e.message,installing:false});throw e;}
+ }
+
 }
 module.exports={API,compareVersion,releaseInfo,selectRelease,trustedURL,trustedFetch,downloadVerified,hashFile,UpdateManager};
