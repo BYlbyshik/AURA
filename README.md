@@ -14,8 +14,9 @@
 
 ## A library that stays yours
 
-Import audio from your device, keep the original bytes, and listen without an account or a connection. AURA has no online music catalogue, ads, analytics or subscription. Network access is used only when you explicitly connect to your own local AURA server.
+Import audio from your device, keep the original bytes, and listen without an account or a connection. AURA has no online music catalogue, ads, analytics or subscription. Network access is used for optional connections to your AURA server and GitHub update checks. Automatic update checks can be disabled in Settings.
 
+- **Library order:** a Shuffle / Sort button with saved author, album/book, title, disc and chapter order. Numeric sorting puts chapter 2 before chapter 10; shuffled order stays stable while browsing.
 - **My Wave:** shuffle your collection, favourites or a playlist, with random, balanced and less-played modes.
 - **Visual response:** choose music-reactive or ambient animation in Settings. Android reactive mode uses only AURA’s audio session and requests the system audio permission when enabled; ambient mode needs no permission. If the device cannot supply spectrum data, the ambient animation remains available.
 - **A listening room:** artwork, a coloured spectrum, gentle motion and direct playback controls. Visual styles, palettes and intensity are adjustable; motion can be disabled.
@@ -41,7 +42,7 @@ The first launch walks through language, effects and library preferences, then o
 ![First-time setup in English](docs/screenshots/onboarding.png)
 
 
-AURA 0.3.4 adds VPN-friendly server addresses, GitHub updates and Windows data relocation. [Download the current release](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.4). Install this version once to enable future update checks. Install updates over the existing app to preserve your collection.
+AURA 0.3.5 adds saved library sorting for music and audiobooks, with numeric chapter order and stable shuffle. [Download the current release](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install this version once to enable future update checks. Install updates over the existing app to preserve your collection.
 
 Use the packages attached to a published release, or build them yourself:
 

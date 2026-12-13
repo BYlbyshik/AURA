@@ -11,7 +11,7 @@ const yazl = require('yazl');
 const AUDIO = new Set('mp3 flac wav wave m4a aac ogg opus aiff aif alac ape wv dsf dff mka wma ac3 amr mp2 tak tta'.split(' '));
 // These are numeric representation bounds, not product quotas. ZIP64 is supported.
 const MAX_FILE = Number.MAX_SAFE_INTEGER, MAX_PACK = Number.MAX_SAFE_INTEGER, MAX_ITEMS = Number.MAX_SAFE_INTEGER-1, MAX_MANIFEST = Number.MAX_SAFE_INTEGER;
-const defaults = () => ({ volume: 0.8, eqEnabled: false, eq: Array(10).fill(0), preamp: -3, speed: 1, theme: 'dark', accent: '#b89aff', visualizer: 'bars', motion: true, repeat: 'all', shuffle: false, remember: true, sleepMinutes: 0, hostEnabled: false, hostAllowRemote: false, autoUpdates: true, hostPort: 8787, waveSource: 'all', waveMode: 'balanced', visualPalette: 'prism', visualIntensity: 1, visualResponse: 'reactive', smartImport: true, language: 'ru', onboardingVersion: 0, importMinDuration: 30, importSkipUnknown: true, importLosslessOnly: false, preferQuality: true });
+const defaults = () => ({ volume: 0.8, eqEnabled: false, eq: Array(10).fill(0), preamp: -3, speed: 1, theme: 'dark', accent: '#b89aff', visualizer: 'bars', motion: true, repeat: 'all', shuffle: false, remember: true, sleepMinutes: 0, hostEnabled: false, hostAllowRemote: false, autoUpdates: true, hostPort: 8787, waveSource: 'all', waveMode: 'balanced', visualPalette: 'prism', visualIntensity: 1, visualResponse: 'reactive', smartImport: true, language: 'ru', librarySort: 'added', librarySortDirection: 'desc', onboardingVersion: 0, importMinDuration: 30, importSkipUnknown: true, importLosslessOnly: false, preferQuality: true });
 const sha = async file => { const h = crypto.createHash('sha256'); for await (const b of fs.createReadStream(file)) h.update(b); return h.digest('hex'); };
 const cleanText = (v, max = 500) => typeof v === 'string' ? v.slice(0, max) : '';
 function safeTrack(t) {
@@ -20,12 +20,15 @@ function safeTrack(t) {
   if(typeof t.coverLarge==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t.coverLarge)&&t.coverLarge.length<1500000)out.coverLarge=t.coverLarge;
   if (typeof t.cover === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t.cover) && t.cover.length < 1500000) out.cover = t.cover;
   for(const key of ['genres','styles','releaseTypes'])out[key]=strings(t[key]||(key==='genres'?t.genre:[]));
+  for(const key of ['albumArtist'])out[key]=cleanText(t[key]);for(const key of ['trackNumber','discNumber'])out[key]=Math.max(0,Math.min(1000000,parseInt(String(t[key]||'0').split('/')[0],10)||0));
   for(const key of ['codec','container','fileName'])out[key]=cleanText(t[key],1000);out.lossless=!!t.lossless;out.tagged=!!t.tagged;out.hasCover=!!t.hasCover;out.metadataVersion=Number(t.metadataVersion)||0;out.overrides=Array.isArray(t.overrides)?t.overrides.filter(k=>['title','artist','album','genre','year'].includes(k)):[];
   return out;
 }
 function settingsPatch(s = {}) {
   const d = defaults(), o = {};
   for (const k of Object.keys(d)) if (k in s && typeof s[k] === typeof d[k]) o[k] = s[k];
+  if('librarySort'in o&&!['added','title','artist','album','track','duration','plays','year','random'].includes(o.librarySort))delete o.librarySort;
+  if('librarySortDirection'in o&&!['asc','desc'].includes(o.librarySortDirection))delete o.librarySortDirection;
   if ('eq' in o) { if (!Array.isArray(o.eq) || o.eq.length !== 10 || o.eq.some(x=>!Number.isFinite(x))) delete o.eq; else o.eq = o.eq.map(x=>Math.max(-12, Math.min(12, x))); }
   if ('volume' in o) o.volume = Math.max(0, Math.min(1, o.volume));
   if ('preamp' in o) o.preamp = Math.max(-20, Math.min(0, o.preamp));

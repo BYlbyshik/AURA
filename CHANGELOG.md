@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.5
+
+- Add a Shuffle / Sort library button with saved author, album/book, title, chapter number and ascending/descending order.
+- Use numeric title sorting so chapter 2 precedes chapter 10. Use disc/track tags when available, keeping books grouped.
+- Keep shuffled library order stable across rendering and filtering; start playback in the visible order.
+- Preserve disc/track numbers and album artist in new imports and shared packages on Windows and Android.
+
 ## 0.3.4
 
 - Accept HTTP/HTTPS server addresses, domains, reverse-proxy paths, IPv4 and IPv6, including VPN address ranges.
