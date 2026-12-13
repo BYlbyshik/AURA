@@ -35,3 +35,5 @@ body.reduced .server-signal i,body.reduced .sync-meter span{animation:none}
 .room-caption h1{margin-top:0}
 
 .sync-bytes{min-height:1.5em;line-height:1.5;white-space:nowrap}
+
+.update-banner{position:fixed;right:24px;bottom:125px;z-index:45;display:flex;align-items:center;gap:14px;padding:16px;border:1px solid #b89aff40;border-radius:20px;background:#1a172bf2;box-shadow:0 12px 40px #0005;max-width:calc(100vw - 32px)}.update-banner>svg{width:24px;flex-shrink:0;color:#bfa9ff}.update-banner strong,.update-banner small{display:block}.update-banner small{color:var(--muted);margin-top:5px}.update-state>.heading-actions{margin-top:16px}

@@ -13,7 +13,13 @@ public final class Network {
     }
     private static JSONObject json(String url,String token) throws Exception {HttpURLConnection c=open(url,token);try(InputStream in=c.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){byte[] b=new byte[32768];int n;while((n=in.read(b))!=-1){out.write(b,0,n);}return new JSONObject(out.toString("UTF-8"));}finally{c.disconnect();}}
     public static void download(String url,File file,long limit,String token) throws Exception {HttpURLConnection c=open(url,token);try{if(c.getContentLengthLong()>limit)throw new IOException("Файл превышает лимит");try(InputStream in=c.getInputStream();OutputStream out=new BufferedOutputStream(new FileOutputStream(file))){long total=0;byte[] b=new byte[65536];int n;while((n=in.read(b))!=-1){total+=n;if(total>limit)throw new IOException("Файл превышает лимит");out.write(b,0,n);}}}catch(Exception e){file.delete();throw e;}finally{c.disconnect();}}
-    public static String lanURL(String value) throws Exception {URI u=new URI(value);String h=u.getHost();boolean local="localhost".equals(h)||"[::1]".equals(h)||"::1".equals(h);if(h!=null&&h.matches("[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+")){String[] parts=h.split("\\.");int[] n=new int[4];boolean valid=true;for(int i=0;i<4;i++){n[i]=Integer.parseInt(parts[i]);valid&=n[i]>=0&&n[i]<=255;}local|=valid&&(n[0]==10||n[0]==127||(n[0]==192&&n[1]==168)||(n[0]==172&&n[1]>=16&&n[1]<=31));}if(!local||!("http".equals(u.getScheme())||"https".equals(u.getScheme()))||u.getUserInfo()!=null||u.getQuery()!=null||u.getFragment()!=null)throw new IOException("Укажите локальный IP-адрес сервера, например http://192.168.1.10:8787");return u.getScheme()+"://"+u.getRawAuthority();}
+    public static String lanURL(String value) throws Exception {
+        String text=value==null?"":value.trim();if(!text.contains("://"))text="http://"+text;
+        URL u=new URL(text);String scheme=u.getProtocol().toLowerCase(Locale.ROOT),host=u.getHost();
+        if(!Arrays.asList("http","https").contains(scheme)||host==null||host.isEmpty()||u.getUserInfo()!=null||u.getQuery()!=null||u.getRef()!=null||u.getPort()==0||u.getPort()>65535)throw new IOException("Укажите HTTP/HTTPS-адрес сервера");
+        String path=u.toURI().normalize().getRawPath();if(path==null)path="";path=path.replaceAll("/+$","");if(!host.startsWith("["))host=IDN.toASCII(host);
+        return scheme+"://"+host+(u.getPort()<0?"":":"+u.getPort())+path;
+    }
     public static JSONObject serverLibrary(String url,String token) throws Exception {return json(lanURL(url)+"/v1/library",token);}
     public interface Progress {void update(long current,long total) throws Exception;}
     public static void serverDownload(String url,String token,File dest,JSONArray ids,Progress progress) throws Exception {

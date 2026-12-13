@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.4
+
+- Accept HTTP/HTTPS server addresses, domains, reverse-proxy paths, IPv4 and IPv6, including VPN address ranges.
+- Allow local and common VPN peers by default. Add an explicit server setting for other remote peers, and a selector for the address used in share links.
+- Add GitHub release checks and verified background update downloads. Windows applies ready updates on exit; Android uses its normal install confirmation and verifies the APK package and signing certificate.
+- Add a Windows data-folder selector with reviewed migration, file verification, atomic location switching and recovery when the data drive is unavailable.
+- Keep existing data intact on failed migration and move app copies only after verification. Installation directory selection remains available in the Windows installer.
+
 ## 0.3.3
 
 - Add reactive and ambient visual modes to Settings, preserving the existing desktop audio response and Android ambient default.

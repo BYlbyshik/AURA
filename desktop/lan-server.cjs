@@ -3,13 +3,13 @@ const http=require('node:http'),fs=require('node:fs'),fsp=fs.promises,path=requi
 // Explicitly enabled, read-only sharing with devices on the local network.
 function localPeer(address=''){
  address=address.replace(/^::ffff:/,'');
- if(address==='::1')return true;
+ if(address==='::1'||/^(?:fc|fd)[a-f0-9]{2}:/i.test(address)||/^fe[89ab][a-f0-9]:/i.test(address))return true;
  const n=address.split('.').map(Number);
- return n.length===4&&n.every(v=>Number.isInteger(v)&&v>=0&&v<=255)&&(n[0]===10||n[0]===127||(n[0]===192&&n[1]===168)||(n[0]===172&&n[1]>=16&&n[1]<=31));
+ return n.length===4&&n.every(v=>Number.isInteger(v)&&v>=0&&v<=255)&&(n[0]===10||n[0]===127||(n[0]===100&&n[1]>=64&&n[1]<=127)||(n[0]===192&&n[1]===168)||(n[0]===172&&n[1]>=16&&n[1]<=31));
 }
 function createLanServer(library){return http.createServer(async(req,res)=>{
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
- if(!localPeer(req.socket.remoteAddress)||req.headers.origin){res.writeHead(403);res.end();return;}
+ if((!library.db.settings?.hostAllowRemote&&!localPeer(req.socket.remoteAddress))||req.headers.origin){res.writeHead(403);res.end();return;}
  if(req.method!=='GET'&&!(req.method==='POST'&&req.url==='/v1/bundle')){res.writeHead(405);res.end();return;}
  let dest;
  try{

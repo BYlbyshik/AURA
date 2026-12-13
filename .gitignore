@@ -41,3 +41,4 @@ tools/*.cjs
 
 # Personal channel materials stay outside the public source tree.
 /docs/telegram/
+!tools/verify-storage-move.cjs
