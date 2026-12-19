@@ -1,11 +1,13 @@
 const {app,BrowserWindow,ipcMain,dialog,protocol,session,shell,clipboard,nativeImage}=require('electron');
 const fs=require('node:fs');const fsp=fs.promises;const path=require('node:path');const os=require('node:os');const crypto=require('node:crypto');const http=require('node:http');const {spawn}=require('node:child_process');const {Readable}=require('node:stream');
 const {Library,AUDIO,MAX_FILE,MAX_PACK}=require('./library.cjs');const {MetadataPool}=require('./metadata-pool.cjs');const metadataPool=new MetadataPool(2);const network=require('./network.cjs');const {createLanServer}=require('./lan-server.cjs');const storage=require('./storage.cjs');const {UpdateManager}=require('./updater.cjs');
+const {createOrbitBridge}=require('./orbit-bridge.cjs');
+let orbitBridge;
 if(process.env.AURA_HEADLESS)app.disableHardwareAcceleration();
 protocol.registerSchemesAsPrivileged([{scheme:'auraapp',privileges:{standard:true,secure:true,supportFetchAPI:true,stream:true,corsEnabled:true}}]);
 let updater,storageMoving=false,storagePlan=null,exitPrepared=false,closingForUpdate=false;
 let win,library,host,hostInfo={running:false},jobs=Promise.resolve();let pending=[];
-app.setName('AURA');const controlRoot=process.env.AURA_DATA||path.join(app.getPath('appData'),'AURA');let dataRoot=storage.selectedRoot(controlRoot);app.setPath('userData',controlRoot);
+app.setName('AURA');if(process.platform==='win32')app.setAppUserModelId('app.aura.music');const controlRoot=process.env.AURA_DATA||path.join(app.getPath('appData'),'AURA');let dataRoot=storage.selectedRoot(controlRoot);app.setPath('userData',controlRoot);
 if(dataRoot!==controlRoot&&fs.existsSync(path.join(dataRoot,'library.sqlite'))){const browserCache=path.join(dataRoot,'webview');fs.mkdirSync(browserCache,{recursive:true});app.setPath('sessionData',browserCache);}
 if(process.env.AURA_TEST_PORT)app.commandLine.appendSwitch('remote-debugging-port',process.env.AURA_TEST_PORT);
 if(!app.requestSingleInstanceLock()){app.quit();}else{
@@ -13,7 +15,7 @@ app.on('second-instance',(_,args)=>{if(win){if(win.isMinimized())win.restore();w
 app.on('open-file',(e,file)=>{e.preventDefault();pending.push(file);if(library)drain();});
 app.on('open-url',(e,url)=>{e.preventDefault();pending.push(url);if(library)drain();});
 app.whenReady().then(start).catch(e=>{dialog.showErrorBox('AURA',e.message);app.quit();});
-app.on('window-all-closed',()=>app.quit());app.on('before-quit',event=>{if(!exitPrepared&&!storageMoving&&updater?.canApply()&&!updater.failedInstall&&library?.db.settings.autoUpdates!==false){event.preventDefault();exitPrepared=true;closingForUpdate=true;jobs.then(()=>updater.launch(false)).catch(()=>{}).finally(()=>quitForUpdate());return;}updater?.stop();host?.close();metadataPool.close();try{library?.close();}catch{}});
+app.on('window-all-closed',()=>app.quit());app.on('before-quit',event=>{if(!exitPrepared&&!storageMoving&&updater?.canApply()&&!updater.failedInstall&&library?.db.settings.autoUpdates!==false){event.preventDefault();exitPrepared=true;closingForUpdate=true;jobs.then(()=>updater.launch(false)).catch(()=>{}).finally(()=>quitForUpdate());return;}orbitBridge?.close();updater?.stop();host?.close();metadataPool.close();try{library?.close();}catch{}});
 }
 function quitForUpdate(){if(updater?.launched){const fallback=setTimeout(()=>app.exit(0),5000);fallback.unref();}app.quit();}
 const uiRoot=path.resolve(__dirname,'../ui');
@@ -30,6 +32,17 @@ protocol.handle('auraapp',async req=>{const u=new URL(req.url);if(u.hostname==='
 win=new BrowserWindow({width:1440,height:940,minWidth:860,minHeight:620,backgroundColor:'#10101c',title:'AURA — ваша музыка, ваше пространство',show:!process.env.AURA_HEADLESS,autoHideMenuBar:true,icon:path.join(__dirname,'../assets/aura.png'),webPreferences:{offscreen:!!process.env.AURA_HEADLESS,backgroundThrottling:!process.env.AURA_HEADLESS,preload:path.join(__dirname,'preload.cjs'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
 win.webContents.setWindowOpenHandler(()=>({action:'deny'}));win.webContents.on('will-navigate',(e,url)=>{if(!url.startsWith('auraapp://app/'))e.preventDefault();});win.webContents.on('will-attach-webview',e=>e.preventDefault());
 ipcMain.handle('aura:call',(event,action,p={})=>{if(event.senderFrame?.url!=='auraapp://app/index.html')throw Error('Недопустимый источник');if(['importFiles','importFolder','testImport','saveExternal','prepareClear','confirmClear','repairArtwork','refreshLibrary','serverDownload','exportPack','storageMove'].includes(action)){const task=jobs.then(()=>command(action,p));jobs=task.catch(()=>{});return task;}return command(action,p);});
+if(process.platform==='win32'&&process.env.LOCALAPPDATA&&(!process.env.AURA_TEST_PORT||process.env.AURA_ORBIT_TEST_ROOT)){
+ orbitBridge=createOrbitBridge({
+  folder:process.env.AURA_ORBIT_TEST_ROOT||path.join(process.env.LOCALAPPDATA,'AURA','OrbitBridge'),
+  sample:()=>emit('orbitSample'),
+  transport:(command,position)=>emit('orbitTransport',{command,position}),
+  artwork:async id=>{if(storageMoving)return null;return fsp.readFile(library.coverPath(id,false));}
+ });
+ ipcMain.on('aura:orbit-snapshot',(event,data)=>{
+  if(event.sender===win.webContents&&event.senderFrame?.url==='auraapp://app/index.html')orbitBridge.publish(data);
+ });
+}
 await win.loadURL('auraapp://app/index.html');if(!process.env.AURA_TEST_PORT)handleArgs(process.argv.slice(1));if(library.db.settings.hostEnabled)await startHost();await drain();setTimeout(()=>refreshLibrary(false).catch(e=>emit('error',e.message)),700);
 if(process.env.AURA_SMOKE){setTimeout(()=>app.quit(),5000);}
 }

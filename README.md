@@ -19,6 +19,7 @@ Import audio from your device, keep the original bytes, and listen without an ac
 - **Library order:** a Shuffle / Sort button with saved author, album/book, title, disc and chapter order. Numeric sorting puts chapter 2 before chapter 10; shuffled order stays stable while browsing.
 - **My Wave:** shuffle your collection, favourites or a playlist, with random, balanced and less-played modes.
 - **Visual response:** choose music-reactive or ambient animation in Settings. Android reactive mode uses only AURA’s audio session and requests the system audio permission when enabled; ambient mode needs no permission. If the device cannot supply spectrum data, the ambient animation remains available.
+- **Orbit music widget on Windows:** Orbit can control AURA playback and display its current track and visualizer. The bridge shares data through the current Windows user's local application data only while the music widget is visible.
 - **A listening room:** artwork, a coloured spectrum, gentle motion and direct playback controls. Visual styles, palettes and intensity are adjustable; motion can be disabled.
 - **Sound controls:** a real ten-band equalizer, preamp, presets, playback speed, repeat, sleep timer and a saved queue.
 - **A detailed collection:** embedded or neighbouring JPG/PNG/WebP artwork, original file tags, genres, styles and technical information. Personal edits stay in AURA; source files are not rewritten.

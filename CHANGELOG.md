@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7
+
+Windows update. Adds a local connection to the Orbit music widget, including the current track, cover, transport controls, and AURA's visualizer. Fixes artwork loading at cold start on the home screen and in the mini player.
+
 ## 0.3.6
 
 Windows update hotfix; Android remains at 0.3.5.
