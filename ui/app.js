@@ -82,7 +82,7 @@ function queueModal(){const ts=transport.queue.map(getTrack).filter(Boolean);mod
 function nowPlaying(){const t=getTrack(transport.id);if(!t){navigate('library');return;}modal(`<div class="eyebrow" style="text-align:center">СЕЙЧАС В ВАШЕМ ПРОСТРАНСТВЕ</div><div class="listening-stage"><canvas id="listening-canvas" aria-hidden="true"></canvas><div class="now-playing-art">${art(t)}</div></div><div class="now-playing-title"><h3>${E(t.title)}</h3><p>${E(t.artist)}${t.album?' · '+E(t.album):''}</p></div><div class="now-detail"><span class="format-small ${lossless(t)?'lossless':''}">${E(quality(t))}</span><span class="format-small">${t.channels||2} КАНАЛА</span><span class="format-small">${fmtBytes(t.size)}</span></div><p style="text-align:center">${E(t.note||'Сохранено на вашем устройстве. Просто слушайте.')}</p><div class="heading-actions" style="justify-content:center">${btn('previous','Назад','previous','secondary')}${btn('toggle',transport.playing?'Пауза':'Слушать',transport.playing?'pause':'play')}${btn('next','Далее','next','secondary')}</div><div class="modal-actions" style="justify-content:center">${btn('trackMenu','О треке и обмен','more','ghost',`data-id="${t.id}"`)}</div>`);modalTitle('Сейчас играет');drawListening();}
 async function importMusic(action){closeModal();const result=await run(action);if(!result)return;merge(result.state);render();notify(`Добавлено: ${result.added}. Уже в библиотеке: ${result.duplicates||0}.`);if(result.errors?.length)modal(`<p class="danger-text">${result.errors.slice(0,30).map(E).join('<br>')}</p>`),modalTitle('Некоторые файлы не добавлены');}
 async function exportPack(p){const r=await run('exportPack',p);if(r)notify(state.platform==='android'?'Пакет готов. Выберите получателя.':'Пакет сохранён. Его можно прикрепить к сообщению.');}
-async function favorite(id){const t=getTrack(id);if(!t)return;if(t.temporary){notify('Сначала сохраните трек в библиотеку.');return;}merge(await run('updateTrack',{id,favorite:!t.favorite}));updatePlayer();render();}
+async function favorite(id,desired){const t=getTrack(id);if(!t)return;if(t.temporary){notify('Сначала сохраните трек в библиотеку.');return;}const favorite=typeof desired==='boolean'?desired:!t.favorite;if(!!t.favorite===favorite)return;merge(await run('updateTrack',{id,favorite}));updatePlayer();render();}
 function linkReceived(value){try{const u=new URL(value);if(u.protocol==='aura:'&&u.hostname==='library'){server={url:u.searchParams.get('url')||'',token:u.searchParams.get('token')||''};serverSession=null;navigate('transfer');notify('Данные сервера заполнены. Проверьте библиотеку перед скачиванием.');}}catch{notify('Некорректная ссылка AURA.',true);}}
 async function handleAction(act,node){const id=node?.dataset.id;switch(act){
 case'saveExternal':{const r=await run('saveExternal',{id});merge(r.state);closeModal();render();notify(r.duplicates?'Этот трек уже есть в библиотеке.':r.upgraded?'Сохранена более качественная версия.':'Трек сохранён в общей библиотеке.');break;}
@@ -167,11 +167,20 @@ function publishOrbitPlayback(){
    for(let i=0;i<36;i++)bands.push((Math.sin(i*.54+t*1.7)*.5+.5)*(Math.cos(i*.22-t*.7)*.25+.4));
   }
  }
+ const index=transport.queue.indexOf(transport.id);
+ const nearby=(ids)=>ids.map(getTrack).filter(Boolean).map(({title,artist})=>({title,artist}));
+ const previous=index<0?[]:nearby(transport.queue.slice(Math.max(0,index-3),index));
+ const next=index<0||settings.repeat==='one'?[]:nearby(transport.queue.slice(index+1,index+4));
  bridge.orbitSnapshot({track:track?.id,title:track?.title,artist:track?.artist,playing:transport.playing,
+  favorite:track&&!track.temporary?!!track.favorite:null,previous,next,
   queue:transport.queue.length>0,position:audio?.currentTime||0,duration:transport.duration,rate:audio?.playbackRate||1,
   bands,style:settings.visualizer,palette:settings.visualPalette,intensity:settings.visualIntensity,motion:settings.motion});
 }
-function orbitTransport({command,position}){
+function orbitTransport({command,position,track,favorite:desired}){
+ if(command==='favorite'){
+  if(track===transport.id&&typeof desired==='boolean')favorite(track,desired).catch(()=>{});
+  return;
+ }
  if(command==='seek'){seek(position);return;}
  const action=command==='next'?nextTrack(1):command==='previous'?nextTrack(-1):toggle(command==='play');
  action.catch(()=>{});

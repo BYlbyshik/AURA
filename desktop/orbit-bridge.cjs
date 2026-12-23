@@ -6,8 +6,8 @@ const {randomUUID} = require('node:crypto');
 function createOrbitBridge({folder, sample, transport, artwork}) {
     const session = randomUUID();
     let interested = false, running = false, closed = false, busy = false;
-    let lastId, lastArt, lastCommand, stateAt = 0, signature, frame;
-    const owned = ['state.json', 'visual.json', 'cover.json'];
+    let lastId, lastArt, lastCommand, stateAt = 0, signature, queueSignature, frame;
+    const owned = ['state.json', 'visual.json', 'cover.json', 'queue.json'];
 
     async function write(name, data) {
         const file = path.join(folder, name);
@@ -31,9 +31,12 @@ function createOrbitBridge({folder, sample, transport, artwork}) {
         if (request?.version !== 1 || request.session !== session ||
             typeof request.id !== 'string' || request.id === lastCommand || !Number.isFinite(request.stamp) ||
             Math.abs(Date.now() - request.stamp) > 4000 ||
-            !['play','pause','previous','next','seek'].includes(request.command)) return;
+            !['play','pause','previous','next','seek','favorite'].includes(request.command)) return;
+        if (request.command === 'favorite' &&
+            (!lastId || request.track !== lastId || typeof request.favorite !== 'boolean')) return;
         lastCommand = request.id;
-        transport(request.command, Math.max(0, Math.min(604800, Number(request.position) || 0)));
+        transport(request.command, Math.max(0, Math.min(604800, Number(request.position) || 0)),
+            request.track, request.favorite);
     }
 
     async function clear() {
@@ -48,7 +51,7 @@ function createOrbitBridge({folder, sample, transport, artwork}) {
             const now = Date.now();
             interested = !!heartbeat && Math.abs(now - heartbeat.mtimeMs) < 6000;
             if (!interested) {
-                if (running) { running = false; frame = signature = lastId = lastArt = undefined; await clear(); }
+                if (running) { running = false; frame = signature = queueSignature = lastId = lastArt = undefined; await clear(); }
                 return;
             }
             running = true;
@@ -68,11 +71,22 @@ function createOrbitBridge({folder, sample, transport, artwork}) {
             const title = String(data.title || '').slice(0,240);
             const artist = String(data.artist || '').slice(0,240);
             const playing = !!data.playing;
-            const newSignature = JSON.stringify([id, title, artist, playing, data.queue, data.rate]);
+            const favorite = typeof data.favorite === 'boolean' ? data.favorite : null;
+            const summarize = (items) => Array.isArray(items) ? items.slice(0, 3).flatMap(item =>
+                item && typeof item.title === 'string' && item.title.trim()
+                    ? [{title:item.title.slice(0, 180), artist:typeof item.artist === 'string' ? item.artist.slice(0, 180) : ''}]
+                    : []) : [];
+            const queue = {version:1, session, track:id, previous:summarize(data.previous), next:summarize(data.next)};
+            const newQueue = JSON.stringify(queue);
+            if (newQueue !== queueSignature) {
+                await write('queue.json', queue);
+                queueSignature = newQueue;
+            }
+            const newSignature = JSON.stringify([id, title, artist, playing, data.queue, data.rate, favorite]);
             if (signature !== newSignature || now - stateAt > 600) {
                 await write('state.json', {version:1, stamp:now, session, track:id, title, artist, playing, queue:!!data.queue,
                     position:Math.max(0, Number(data.position)||0), duration:Math.max(0,Number(data.duration)||0),
-                    rate:Math.max(.25, Math.min(4,Number(data.rate)||1)), artwork:lastArt});
+                    rate:Math.max(.25, Math.min(4,Number(data.rate)||1)), artwork:lastArt, favorite});
                 signature = newSignature;
                 stateAt = now;
             }

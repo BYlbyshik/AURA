@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.8
+
+- Share the current queue and favorite state with the Orbit music widget.
+- Accept track-specific favorite changes from Orbit while the current track is still selected.
+
 ## 0.3.7
 
 Windows update. Adds a local connection to the Orbit music widget, including the current track, cover, transport controls, and AURA's visualizer. Fixes artwork loading at cold start on the home screen and in the mini player.

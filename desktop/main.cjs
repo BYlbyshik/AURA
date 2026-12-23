@@ -36,7 +36,7 @@ if(process.platform==='win32'&&process.env.LOCALAPPDATA&&(!process.env.AURA_TEST
  orbitBridge=createOrbitBridge({
   folder:process.env.AURA_ORBIT_TEST_ROOT||path.join(process.env.LOCALAPPDATA,'AURA','OrbitBridge'),
   sample:()=>emit('orbitSample'),
-  transport:(command,position)=>emit('orbitTransport',{command,position}),
+  transport:(command,position,track,favorite)=>emit('orbitTransport',{command,position,track,favorite}),
   artwork:async id=>{if(storageMoving)return null;return fsp.readFile(library.coverPath(id,false));}
  });
  ipcMain.on('aura:orbit-snapshot',(event,data)=>{
