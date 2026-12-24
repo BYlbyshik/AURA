@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.9
+
+Windows Telegram integration, built on 0.3.8 with the complete Orbit queue and favourites bridge.
+
+- Connect a private Telegram bot from Settings and pair its sole owner using a one-time, ten-minute code displayed in AURA. Reset ownership locally to revoke access and invalidate old buttons.
+- Browse the library, audiobooks, playlists and favourites, search, listen in Telegram, download originals and control PC playback with inline buttons.
+- Upload audio or AURA Packs from the owner’s private chat into the running server’s normal import pipeline, including filtering and duplicate detection.
+- Encrypt bot tokens with the OS credential service; keep Telegram credentials outside library exports. Reject group access and all non-owner library operations.
+- Prepare Telegram-compatible listening copies when needed, retaining original bytes. Cloud Bot API limits are shown explicitly: 20 MB inbound and 50 MB outbound per file.
+
 ## 0.3.8
 
 - Share the current queue and favorite state with the Orbit music widget.

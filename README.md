@@ -17,6 +17,7 @@
 Import audio from your device, keep the original bytes, and listen without an account or a connection. AURA has no online music catalogue, ads, analytics or subscription. Network access is used for optional connections to your AURA server and GitHub update checks. Automatic update checks can be disabled in Settings.
 
 - **Library order:** a Shuffle / Sort button with saved author, album/book, title, disc and chapter order. Numeric sorting puts chapter 2 before chapter 10; shuffled order stays stable while browsing.
+- **Private Telegram bot (Windows host):** connect a BotFather token in Settings, pair one owner with a ten-minute one-time code, browse music and books, listen in Telegram, download originals, upload to the normal import pipeline and control PC playback. Reset owner access from AURA. Tokens use OS-protected storage and never enter AURA Packs. Cloud Telegram Bot API limits are 20 MB inbound and 50 MB outbound per file.
 - **My Wave:** shuffle your collection, favourites or a playlist, with random, balanced and less-played modes.
 - **Visual response:** choose music-reactive or ambient animation in Settings. Android reactive mode uses only AURA’s audio session and requests the system audio permission when enabled; ambient mode needs no permission. If the device cannot supply spectrum data, the ambient animation remains available.
 - **Orbit music widget on Windows:** Orbit can control AURA playback and display its current track and visualizer. The bridge shares data through the current Windows user's local application data only while the music widget is visible.
@@ -43,7 +44,7 @@ The first launch walks through language, effects and library preferences, then o
 ![First-time setup in English](docs/screenshots/onboarding.png)
 
 
-**Windows 0.3.6 fixes update installation and restart.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.6); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair. Android remains at [0.3.5](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install over the existing app to preserve your collection.
+**Windows 0.3.9 adds an owner-only Telegram bot and retains the complete Orbit queue/favourites integration from 0.3.8.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.9); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair. Android remains at [0.3.5](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install over the existing app to preserve your collection.
 
 Use the packages attached to a published release, or build them yourself:
 
