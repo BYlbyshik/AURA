@@ -3283,3 +3283,90 @@ Object.assign(window.AURA_LOCALES.fr,{
   "Вернуться к облачному API": "Revenir à l’API cloud",
   "Локальный Bot API: загрузка без лимита Bot API, отправка — до 2000 МБ.": "Bot API local : téléchargements sans plafond Bot API, envois jusqu’à 2000 Mo."
 });
+
+// Token-only and optional large-file modes.
+Object.assign(window.AURA_LOCALES.en,{
+  "Режим 2000 МБ": "2000 MB mode",
+  "Режим 20 МБ": "20 MB mode",
+  "API ID и API Hash подключены": "API ID and API Hash connected",
+  "Достаточно токена BotFather": "Only a BotFather token is needed",
+  "Включить 2000 МБ": "Enable 2000 MB",
+  "Добавить API Hash для 2000 МБ": "Add API Hash for 2000 MB",
+  "Удалить API Hash и использовать 20 МБ": "Remove API Hash and use 20 MB",
+  "20 МБ или 2000 МБ": "20 MB or 2000 MB",
+  "API Hash необязателен. Без него бот принимает файлы до 20 МБ по токену BotFather. С API ID и API Hash AURA включает локальный API для больших файлов и отправки до 2000 МБ.": "API Hash is optional. With only a BotFather token, the bot accepts files up to 20 MB. With API ID and API Hash, AURA enables the local API for large files and sending up to 2000 MB.",
+  "API ID и API Hash — необязательно": "API ID and API Hash — optional",
+  "Получите API ID и API Hash на my.telegram.org/apps. AURA сама скачает нужный компонент и включит локальный режим. Данные защищены средствами Windows.": "Get API ID and API Hash at my.telegram.org/apps. AURA downloads the required component and enables local mode automatically. Windows protects these credentials.",
+  "Сохранить и включить 2000 МБ": "Save and enable 2000 MB",
+  "Облачный API: приём до 20 МБ, отправка до 50 МБ. Локальный API: приём без лимита Bot API, отправка до 2000 МБ.": "Cloud API: receive up to 20 MB, send up to 50 MB. Local API: receive without the Bot API size limit, send up to 2000 MB.",
+  "Режим 2000 МБ включён": "2000 MB mode enabled",
+  "API Hash сохранён. Теперь подключите токен бота.": "API Hash saved. Now connect your bot token."
+});
+Object.assign(window.AURA_LOCALES.be,{
+  "Режим 2000 МБ": "Рэжым 2000 МБ",
+  "Режим 20 МБ": "Рэжым 20 МБ",
+  "API ID и API Hash подключены": "API ID і API Hash падключаны",
+  "Достаточно токена BotFather": "Дастаткова токена BotFather",
+  "Включить 2000 МБ": "Уключыць 2000 МБ",
+  "Добавить API Hash для 2000 МБ": "Дадаць API Hash для 2000 МБ",
+  "Удалить API Hash и использовать 20 МБ": "Выдаліць API Hash і выкарыстоўваць 20 МБ",
+  "20 МБ или 2000 МБ": "20 МБ або 2000 МБ",
+  "API Hash необязателен. Без него бот принимает файлы до 20 МБ по токену BotFather. С API ID и API Hash AURA включает локальный API для больших файлов и отправки до 2000 МБ.": "API Hash неабавязковы. Без яго бот прымае файлы да 20 МБ паводле токена BotFather. З API ID і API Hash AURA ўключае лакальны API для вялікіх файлаў і адпраўкі да 2000 МБ.",
+  "API ID и API Hash — необязательно": "API ID і API Hash — неабавязкова",
+  "Получите API ID и API Hash на my.telegram.org/apps. AURA сама скачает нужный компонент и включит локальный режим. Данные защищены средствами Windows.": "Атрымайце API ID і API Hash на my.telegram.org/apps. AURA сама спампуе патрэбны кампанент і ўключыць лакальны рэжым. Даныя абаронены Windows.",
+  "Сохранить и включить 2000 МБ": "Захаваць і ўключыць 2000 МБ",
+  "Облачный API: приём до 20 МБ, отправка до 50 МБ. Локальный API: приём без лимита Bot API, отправка до 2000 МБ.": "Воблачны API: прыём да 20 МБ, адпраўка да 50 МБ. Лакальны API: прыём без ліміту Bot API, адпраўка да 2000 МБ.",
+  "Режим 2000 МБ включён": "Рэжым 2000 МБ уключаны",
+  "API Hash сохранён. Теперь подключите токен бота.": "API Hash захаваны. Цяпер падключыце токен бота."
+});
+Object.assign(window.AURA_LOCALES.uk,{
+  "Режим 2000 МБ": "Режим 2000 МБ",
+  "Режим 20 МБ": "Режим 20 МБ",
+  "API ID и API Hash подключены": "API ID та API Hash підключено",
+  "Достаточно токена BotFather": "Достатньо токена BotFather",
+  "Включить 2000 МБ": "Увімкнути 2000 МБ",
+  "Добавить API Hash для 2000 МБ": "Додати API Hash для 2000 МБ",
+  "Удалить API Hash и использовать 20 МБ": "Видалити API Hash і використовувати 20 МБ",
+  "20 МБ или 2000 МБ": "20 МБ або 2000 МБ",
+  "API Hash необязателен. Без него бот принимает файлы до 20 МБ по токену BotFather. С API ID и API Hash AURA включает локальный API для больших файлов и отправки до 2000 МБ.": "API Hash необов’язковий. Без нього бот приймає файли до 20 МБ за токеном BotFather. З API ID та API Hash AURA вмикає локальний API для великих файлів і надсилання до 2000 МБ.",
+  "API ID и API Hash — необязательно": "API ID та API Hash — необов’язково",
+  "Получите API ID и API Hash на my.telegram.org/apps. AURA сама скачает нужный компонент и включит локальный режим. Данные защищены средствами Windows.": "Отримайте API ID та API Hash на my.telegram.org/apps. AURA сама завантажить потрібний компонент і ввімкне локальний режим. Дані захищені засобами Windows.",
+  "Сохранить и включить 2000 МБ": "Зберегти й увімкнути 2000 МБ",
+  "Облачный API: приём до 20 МБ, отправка до 50 МБ. Локальный API: приём без лимита Bot API, отправка до 2000 МБ.": "Хмарний API: приймання до 20 МБ, надсилання до 50 МБ. Локальний API: приймання без ліміту Bot API, надсилання до 2000 МБ.",
+  "Режим 2000 МБ включён": "Режим 2000 МБ увімкнено",
+  "API Hash сохранён. Теперь подключите токен бота.": "API Hash збережено. Тепер підключіть токен бота."
+});
+Object.assign(window.AURA_LOCALES.de,{
+  "Режим 2000 МБ": "2000-MB-Modus",
+  "Режим 20 МБ": "20-MB-Modus",
+  "API ID и API Hash подключены": "API ID und API Hash verbunden",
+  "Достаточно токена BotFather": "Ein BotFather-Token genügt",
+  "Включить 2000 МБ": "2000 MB aktivieren",
+  "Добавить API Hash для 2000 МБ": "API Hash für 2000 MB hinzufügen",
+  "Удалить API Hash и использовать 20 МБ": "API Hash entfernen und 20 MB nutzen",
+  "20 МБ или 2000 МБ": "20 MB oder 2000 MB",
+  "API Hash необязателен. Без него бот принимает файлы до 20 МБ по токену BotFather. С API ID и API Hash AURA включает локальный API для больших файлов и отправки до 2000 МБ.": "API Hash ist optional. Mit einem BotFather-Token empfängt der Bot Dateien bis 20 MB. Mit API ID und API Hash aktiviert AURA den lokalen API für große Dateien und das Senden bis 2000 MB.",
+  "API ID и API Hash — необязательно": "API ID und API Hash — optional",
+  "Получите API ID и API Hash на my.telegram.org/apps. AURA сама скачает нужный компонент и включит локальный режим. Данные защищены средствами Windows.": "Hole API ID und API Hash auf my.telegram.org/apps. AURA lädt die benötigte Komponente und aktiviert den lokalen Modus automatisch. Windows schützt diese Zugangsdaten.",
+  "Сохранить и включить 2000 МБ": "Speichern und 2000 MB aktivieren",
+  "Облачный API: приём до 20 МБ, отправка до 50 МБ. Локальный API: приём без лимита Bot API, отправка до 2000 МБ.": "Cloud-API: Empfang bis 20 MB, Versand bis 50 MB. Lokaler API: Empfang ohne Bot-API-Größenlimit, Versand bis 2000 MB.",
+  "Режим 2000 МБ включён": "2000-MB-Modus aktiviert",
+  "API Hash сохранён. Теперь подключите токен бота.": "API Hash gespeichert. Verbinde jetzt den Bot-Token."
+});
+Object.assign(window.AURA_LOCALES.fr,{
+  "Режим 2000 МБ": "Mode 2000 Mo",
+  "Режим 20 МБ": "Mode 20 Mo",
+  "API ID и API Hash подключены": "API ID et API Hash connectés",
+  "Достаточно токена BotFather": "Un jeton BotFather suffit",
+  "Включить 2000 МБ": "Activer 2000 Mo",
+  "Добавить API Hash для 2000 МБ": "Ajouter API Hash pour 2000 Mo",
+  "Удалить API Hash и использовать 20 МБ": "Supprimer API Hash et utiliser 20 Mo",
+  "20 МБ или 2000 МБ": "20 Mo ou 2000 Mo",
+  "API Hash необязателен. Без него бот принимает файлы до 20 МБ по токену BotFather. С API ID и API Hash AURA включает локальный API для больших файлов и отправки до 2000 МБ.": "API Hash est facultatif. Avec le jeton BotFather seul, le bot reçoit des fichiers jusqu’à 20 Mo. Avec API ID et API Hash, AURA active l’API locale pour les gros fichiers et les envois jusqu’à 2000 Mo.",
+  "API ID и API Hash — необязательно": "API ID et API Hash — facultatifs",
+  "Получите API ID и API Hash на my.telegram.org/apps. AURA сама скачает нужный компонент и включит локальный режим. Данные защищены средствами Windows.": "Obtenez API ID et API Hash sur my.telegram.org/apps. AURA télécharge le composant requis et active automatiquement le mode local. Windows protège ces identifiants.",
+  "Сохранить и включить 2000 МБ": "Enregistrer et activer 2000 Mo",
+  "Облачный API: приём до 20 МБ, отправка до 50 МБ. Локальный API: приём без лимита Bot API, отправка до 2000 МБ.": "API cloud : réception jusqu’à 20 Mo, envoi jusqu’à 50 Mo. API locale : réception sans plafond Bot API, envoi jusqu’à 2000 Mo.",
+  "Режим 2000 МБ включён": "Mode 2000 Mo activé",
+  "API Hash сохранён. Теперь подключите токен бота.": "API Hash enregistré. Connectez maintenant le jeton du bot."
+});

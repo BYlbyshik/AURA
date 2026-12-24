@@ -44,7 +44,7 @@ The first launch walks through language, effects and library preferences, then o
 ![First-time setup in English](docs/screenshots/onboarding.png)
 
 
-**Windows 0.3.10 adds a downloadable local Telegram Bot API, optional FFmpeg and a new branded installer. Owner-only access and the complete Orbit integration are preserved.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.10); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair. Android remains at [0.3.5](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install over the existing app to preserve your collection.
+**Windows 0.3.11 makes Telegram API credentials optional: a BotFather token enables 20 MB inbound cloud mode; adding API ID and API Hash prepares large-file mode automatically. Owner-only access and the complete Orbit integration are preserved.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.11); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair. Android remains at [0.3.5](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install over the existing app to preserve your collection.
 
 Use the packages attached to a published release, or build them yourself:
 

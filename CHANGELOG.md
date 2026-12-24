@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.11
+
+- Make Telegram API ID and API Hash optional. A BotFather token alone uses cloud mode with a 20 MB inbound limit (50 MB outbound).
+- Add clear 20 MB / 2000 MB mode indicators. Saving optional credentials with a connected bot downloads the verified component if necessary and activates local mode. Credentials saved before connecting the token are applied when the bot is connected.
+- Return to standard mode and remove API credentials in one action, preserving the paired owner. Only erase credentials after local logout succeeds.
+- Keep cloud polling available while preparing the component; failed or cancelled downloads do not interrupt the cloud bot.
+
 ## 0.3.10
 
 Windows local Telegram API and optional components.

@@ -58,7 +58,10 @@ files.extend(p for p in (R/'android/app/src').rglob('*') if p.is_file())
 with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for p in sorted(set(files)):z.write(p,'AURA/'+p.relative_to(R).as_posix())
 releaseFiles=([A/f'windows/AURA-{VERSION}-Windows-x64-Setup.exe',A/f'windows/AURA-{VERSION}-Windows-x64-Portable.exe',source] if windowsOnly else [apk,source]) if (androidOnly or windowsOnly) else [apk,A/f'windows/AURA-{VERSION}-Windows-x64-Setup.exe',A/f'windows/AURA-{VERSION}-Windows-x64-Portable.exe',source]
-if windowsOnly:releaseFiles.extend(sorted((A/'components').glob('AURA-Component-*.zip')))
+if windowsOnly:
+ catalog=json.loads((R/'desktop/component-catalog.json').read_text(encoding='utf-8'))
+ for item in catalog.values():
+  if '/download/v'+VERSION+'/' in item['url']:releaseFiles.append(A/'components'/item['url'].rsplit('/',1)[1])
 report={'version':VERSION,'coreTests':None if androidOnly else {'passed':coreCount,'failed':0},'androidJVMTests':None if windowsOnly else {'passed':int(native.attrib['tests']),'failed':0},'uiScenarios':ui,'localizationScenarios':locales,'experienceScenarios':experience,'androidUIScenarios':None if windowsOnly else androidUi,'storageMigration':storageEvidence,'android':None if windowsOnly else {'signature':'v2 verified by apksigner','zipAlignment':'16 KiB verified by zipalign','elf64LoadSegments':segments,'assetsMatchSource':True,'deviceRuntimeTested':False},'windows':None if androidOnly else {'codeSigned':False},'files':[{'name':p.relative_to(A).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)} for p in releaseFiles]}
 if windowsOnly and (V/'updater-integration.json').exists():
  updaterEvidence=json.loads((V/'updater-integration.json').read_text(encoding='utf-8'));assert updaterEvidence['passed'];report['updaterIntegration']=updaterEvidence

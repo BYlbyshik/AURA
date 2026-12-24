@@ -5,9 +5,11 @@ AURA remains an offline player. Optional components download only when you choos
 ## Telegram Bot API
 
 1. Connect your BotFather bot token in AURA and pair the owner using the one-time code.
-2. Download **Telegram Bot API** in Components.
+2. Without API ID / API Hash, the token alone is sufficient: **20 MB mode** receives files up to 20 MB and sends files up to 50 MB.
 3. Obtain your own **API ID** and **API Hash** at [my.telegram.org/apps](https://my.telegram.org/apps), following [Telegram’s instructions](https://core.telegram.org/api/obtaining_api_id).
-4. Open **Large files in Telegram → Local API credentials**, save these values, then start the local API.
+4. Open **20 MB or 2000 MB → API ID and API Hash — optional** and choose **Save and enable 2000 MB**. AURA downloads the verified component if needed and activates the local API. If you save keys before connecting the token, they are applied when you connect the bot.
+
+Choose **Remove API Hash and use 20 MB** to return to the cloud and erase these optional credentials. The bot token and paired owner remain intact. Credentials are only erased after a successful local logout. A failed component download leaves the existing cloud bot running.
 
 The local process is started and stopped by AURA. A successful start is remembered for the next launch. It listens only on `127.0.0.1`, on an automatically selected port, and its bot-ID filter accepts only the configured bot. No public port or reverse proxy is needed. AURA and the computer must remain running with internet access for the bot to work; offline playback does not need it.
 
