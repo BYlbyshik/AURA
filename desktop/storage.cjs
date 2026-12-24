@@ -1,5 +1,5 @@
 const fs=require('node:fs'),fsp=fs.promises,path=require('node:path'),crypto=require('node:crypto');
-const DATA_NAMES=['library.sqlite','library.sqlite-wal','library.sqlite-shm','library.json','library.json.legacy-backup','library.json.backup','media','covers','cache','updates'];
+const DATA_NAMES=['library.sqlite','library.sqlite-wal','library.sqlite-shm','library.json','library.json.legacy-backup','library.json.backup','media','covers','cache','updates','components'];
 function locationFile(control){return path.join(control,'data-location.json');}
 function selectedRoot(control){try{const p=JSON.parse(fs.readFileSync(locationFile(control),'utf8')).path;if(typeof p==='string'&&path.isAbsolute(p))return path.resolve(p);}catch{}return control;}
 function isWithin(parent,child){const relative=path.relative(parent,child);return relative===''||(!relative.startsWith('..'+path.sep)&&relative!=='..'&&!path.isAbsolute(relative));}

@@ -1,6 +1,6 @@
 {
   "name": "aura-offline",
-  "version": "0.3.9",
+  "version": "0.3.10",
   "description": "AURA — offline music, beautifully local",
   "author": "AURA",
   "private": true,
@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/*.test.cjs",
-    "build:windows": "node tools/build-update-helper.cjs && electron-builder --win portable nsis --x64",
+    "build:windows": "node tools/build-update-helper.cjs && electron-builder --win portable nsis --x64 && node tools/build-setup-ui.cjs",
     "verify:ui": "node tools/verify-ui.cjs",
     "verify:languages": "node tools/verify-localization.cjs",
     "pretest": "node tools/build-update-helper.cjs"
@@ -39,10 +39,10 @@
       "LICENSE",
       "THIRD_PARTY.md",
       "assets/**",
-      "licenses/**"
+      "licenses/**",
+      "!node_modules/ffmpeg-static/ffmpeg.exe"
     ],
     "asarUnpack": [
-      "node_modules/ffmpeg-static/ffmpeg.exe",
       "desktop/update-helper.exe"
     ],
     "win": {
@@ -106,7 +106,8 @@
       "oneClick": false,
       "perMachine": false,
       "allowElevation": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "include": "installer/components.nsh"
     },
     "electronDist": "node_modules/electron/dist"
   },

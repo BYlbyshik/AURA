@@ -46,3 +46,8 @@ tools/*.cjs
 !tools/build-update-helper.cjs
 
 /desktop/update-helper.exe
+
+!tools/build-setup-ui.cjs
+!tools/build-bot-api.ps1
+!tools/package-components.py
+!tools/verify-components.cjs

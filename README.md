@@ -17,7 +17,7 @@
 Import audio from your device, keep the original bytes, and listen without an account or a connection. AURA has no online music catalogue, ads, analytics or subscription. Network access is used for optional connections to your AURA server and GitHub update checks. Automatic update checks can be disabled in Settings.
 
 - **Library order:** a Shuffle / Sort button with saved author, album/book, title, disc and chapter order. Numeric sorting puts chapter 2 before chapter 10; shuffled order stays stable while browsing.
-- **Private Telegram bot (Windows host):** connect a BotFather token in Settings, pair one owner with a ten-minute one-time code, browse music and books, listen in Telegram, download originals, upload to the normal import pipeline and control PC playback. Reset owner access from AURA. Tokens use OS-protected storage and never enter AURA Packs. Cloud Telegram Bot API limits are 20 MB inbound and 50 MB outbound per file.
+- **Private Telegram bot (Windows host):** connect a BotFather token in Settings, pair one owner with a ten-minute one-time code, browse music and books, listen in Telegram, download originals, upload to the normal import pipeline and control PC playback. Reset owner access from AURA. Tokens use OS-protected storage and never enter AURA Packs. Cloud limits are 20 MB inbound and 50 MB outbound. The optional local Bot API accepts larger downloads without the Bot API size limit and sends originals up to 2000 MB; see [Components](docs/COMPONENTS.md).
 - **My Wave:** shuffle your collection, favourites or a playlist, with random, balanced and less-played modes.
 - **Visual response:** choose music-reactive or ambient animation in Settings. Android reactive mode uses only AURA’s audio session and requests the system audio permission when enabled; ambient mode needs no permission. If the device cannot supply spectrum data, the ambient animation remains available.
 - **Orbit music widget on Windows:** Orbit can control AURA playback and display its current track and visualizer. The bridge shares data through the current Windows user's local application data only while the music widget is visible.
@@ -44,7 +44,7 @@ The first launch walks through language, effects and library preferences, then o
 ![First-time setup in English](docs/screenshots/onboarding.png)
 
 
-**Windows 0.3.9 adds an owner-only Telegram bot and retains the complete Orbit queue/favourites integration from 0.3.8.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.9); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair. Android remains at [0.3.5](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install over the existing app to preserve your collection.
+**Windows 0.3.10 adds a downloadable local Telegram Bot API, optional FFmpeg and a new branded installer. Owner-only access and the complete Orbit integration are preserved.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.10); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair. Android remains at [0.3.5](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.5). Install over the existing app to preserve your collection.
 
 Use the packages attached to a published release, or build them yourself:
 
@@ -68,7 +68,7 @@ Replacement preserves the previous audio file in the internal `media` folder. Th
 
 ### Audio support
 
-MP3, FLAC, WAV, AAC/M4A, ALAC, Ogg/Vorbis, Opus, AIFF, APE, WavPack, DSF/DFF and other supported audio containers. Windows uses Web Audio with a bundled local FFmpeg fallback; Android uses LibVLC. Support depends on the contained codec and file integrity.
+MP3, FLAC, WAV, AAC/M4A, ALAC, Ogg/Vorbis, Opus, AIFF, APE, WavPack, DSF/DFF and other supported audio containers. Windows uses Web Audio with an optional downloadable local FFmpeg fallback; Android uses LibVLC. Support depends on the contained codec and file integrity.
 
 Windows visuals react to the actual audio analyser. Android visuals are decorative and do not request microphone access. Original files are retained unchanged, while output resolution depends on the operating system, device and audio processing. Bit-perfect output, exclusive WASAPI, native DSD output, gapless playback and crossfade are not claimed in this release.
 
@@ -83,7 +83,7 @@ AURA Pack v1 is a ZIP/ZIP64 containing `manifest.json` and unmodified audio file
 
 The server is disabled by default. Clients accept HTTP/HTTPS domains, public IPs, IPv6 and VPN addresses, with an optional reverse-proxy path. Incoming local and common VPN peers are allowed by default; enable **Allow connections from any network** explicitly for other remote peers. Sharing is read-only and requires no key. Browser-origin requests remain blocked. `GET /v1/library` compares SHA-256 identities; `POST /v1/bundle` downloads only requested audio. Plain HTTP is unencrypted.
 
-On Windows, **Settings → Data location** previews a new folder and available space before moving music, artwork, SQLite data, decode cache and update packages. Files are verified before the old app copies are removed. Original imported files are untouched. A small startup location record and some Windows application files remain in AppData; future browser cache uses the selected data drive. The program installation folder is selected separately in the installer.
+On Windows, **Settings → Data location** previews a new folder and available space before moving music, artwork, SQLite data, decode cache, downloaded components and update packages. Files are verified before the old app copies are removed. Original imported files are untouched. A small startup location record and some Windows application files remain in AppData; future browser cache uses the selected data drive. The program installation folder is selected separately in the installer.
 
 **Automatic updates** check official BYlbyshik/AURA GitHub releases and verify the asset hash. Windows downloads in the background and applies a ready update on exit, or through **Restart and update**. Portable builds replace their original executable after exit. Android downloads automatically on an unmetered network; installation requires its normal system confirmation and the APK must match AURA’s package and signing certificate. Turn automatic updates off in Settings to prevent background checks. Offline playback never depends on update availability.
 

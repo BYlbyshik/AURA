@@ -1,0 +1,91 @@
+{
+  "ffmpeg": {
+    "title": "FFmpeg",
+    "version": "6.1.1",
+    "executable": "ffmpeg.exe",
+    "url": "https://github.com/BYlbyshik/AURA/releases/download/v0.3.10/AURA-Component-ffmpeg-6.1.1-Windows-x64.zip",
+    "bytes": 29715945,
+    "sha256": "d3c463f2fad452b70e34cd880d00c3d38779968052a2ec25c40b7bb2054faf8f",
+    "files": [
+      {
+        "name": "ffmpeg.exe",
+        "bytes": 82797568,
+        "sha256": "04e1307997530f9cf2fe35cba2ca7e8875ca91da02f89d6c7243df819c94ad00"
+      },
+      {
+        "name": "FFmpeg-GPLv3.txt",
+        "bytes": 35821,
+        "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+        "source": "licenses/FFmpeg-GPLv3.txt"
+      },
+      {
+        "name": "FFmpeg-build-and-source.txt",
+        "bytes": 40286,
+        "sha256": "86bd8435b64936f3b9609c7f916a3e70bba381457b4e6aabbe1a2747dbfb1869",
+        "source": "licenses/FFmpeg-build-and-source.txt"
+      }
+    ]
+  },
+  "telegram-bot-api": {
+    "title": "Telegram Bot API",
+    "version": "10.5",
+    "executable": "telegram-bot-api.exe",
+    "url": "https://github.com/BYlbyshik/AURA/releases/download/v0.3.10/AURA-Component-telegram-bot-api-10.5-Windows-x64.zip",
+    "bytes": 16660913,
+    "sha256": "2f4a4fe9c55ef34f04f86c547e4a52214191ecb9c0b3e1e53ecbe7db334e3128",
+    "files": [
+      {
+        "name": "telegram-bot-api.exe",
+        "bytes": 45179392,
+        "sha256": "a43ff9550c498a37fd1d17ef05c6c7df0e762c612bbd14aefae805b3794be655"
+      },
+      {
+        "name": "libwinpthread-1.dll",
+        "bytes": 64702,
+        "sha256": "223b235943fb9c517080b19164e93802fe86c037b7dbcdb3ee00c0c59b440c8e"
+      },
+      {
+        "name": "Telegram-Bot-API-BSL.txt",
+        "bytes": 1361,
+        "sha256": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e",
+        "source": "licenses/Telegram-Bot-API-BSL.txt"
+      },
+      {
+        "name": "TDLib-BSL.txt",
+        "bytes": 1361,
+        "sha256": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e",
+        "source": "licenses/TDLib-BSL.txt"
+      },
+      {
+        "name": "OpenSSL-Apache-2.txt",
+        "bytes": 10175,
+        "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+        "source": "licenses/OpenSSL-Apache-2.txt"
+      },
+      {
+        "name": "zlib-LICENSE.txt",
+        "bytes": 1002,
+        "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+        "source": "licenses/zlib-LICENSE.txt"
+      },
+      {
+        "name": "winpthreads-LICENSE.txt",
+        "bytes": 2883,
+        "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+        "source": "licenses/winpthreads-LICENSE.txt"
+      },
+      {
+        "name": "GCC-Runtime-Exception.txt",
+        "bytes": 3324,
+        "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+        "source": "licenses/GCC-Runtime-Exception.txt"
+      },
+      {
+        "name": "GCC-GPLv3.txt",
+        "bytes": 35147,
+        "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+        "source": "licenses/GCC-GPLv3.txt"
+      }
+    ]
+  }
+}

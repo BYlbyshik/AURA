@@ -48,9 +48,9 @@ if not androidOnly:
  storageEvidence=json.loads((V/'storage-e2e-results.json').read_text(encoding='utf-8'));assert storageEvidence['passed'] and not storageEvidence['errors']
 source=A/f'AURA-{VERSION}-Source.zip'
 files=[R/'.gitattributes',R/'package.json',R/'package-lock.json',R/'LICENSE',R/'THIRD_PARTY.md',R/'README.ru.md',R/'README.md',R/'CHANGELOG.md',R/'CONTRIBUTING.md',R/'.gitignore']
-for directory in ['ui','desktop','assets','licenses','docs','tests']:
+for directory in ['ui','desktop','assets','licenses','docs','tests','installer']:
  files.extend(p for p in (R/directory).rglob('*') if p.is_file() and p.suffix.lower()!='.exe' and not p.relative_to(R).as_posix().startswith('docs/telegram/'))
-for name in ['build-windows.ps1','build-update-helper.cjs','build-android.ps1','prepare_android.py','create-assets.py','verify-ui.cjs','verify-package.cjs','verify-localization.cjs','verify-experience.cjs','verify-android-ui.cjs','verify-storage-move.cjs','verify-library-scale.cjs','package-release.py']:
+for name in ['build-windows.ps1','build-update-helper.cjs','build-setup-ui.cjs','verify-components.cjs','build-bot-api.ps1','package-components.py','build-android.ps1','prepare_android.py','create-assets.py','verify-ui.cjs','verify-package.cjs','verify-localization.cjs','verify-experience.cjs','verify-android-ui.cjs','verify-storage-move.cjs','verify-library-scale.cjs','package-release.py']:
  files.append(R/'tools'/name)
 for name in ['settings.gradle.kts','build.gradle.kts','gradle.properties','app/build.gradle.kts']:
  files.append(R/'android'/name)
@@ -58,11 +58,14 @@ files.extend(p for p in (R/'android/app/src').rglob('*') if p.is_file())
 with zipfile.ZipFile(source,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
  for p in sorted(set(files)):z.write(p,'AURA/'+p.relative_to(R).as_posix())
 releaseFiles=([A/f'windows/AURA-{VERSION}-Windows-x64-Setup.exe',A/f'windows/AURA-{VERSION}-Windows-x64-Portable.exe',source] if windowsOnly else [apk,source]) if (androidOnly or windowsOnly) else [apk,A/f'windows/AURA-{VERSION}-Windows-x64-Setup.exe',A/f'windows/AURA-{VERSION}-Windows-x64-Portable.exe',source]
+if windowsOnly:releaseFiles.extend(sorted((A/'components').glob('AURA-Component-*.zip')))
 report={'version':VERSION,'coreTests':None if androidOnly else {'passed':coreCount,'failed':0},'androidJVMTests':None if windowsOnly else {'passed':int(native.attrib['tests']),'failed':0},'uiScenarios':ui,'localizationScenarios':locales,'experienceScenarios':experience,'androidUIScenarios':None if windowsOnly else androidUi,'storageMigration':storageEvidence,'android':None if windowsOnly else {'signature':'v2 verified by apksigner','zipAlignment':'16 KiB verified by zipalign','elf64LoadSegments':segments,'assetsMatchSource':True,'deviceRuntimeTested':False},'windows':None if androidOnly else {'codeSigned':False},'files':[{'name':p.relative_to(A).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p)} for p in releaseFiles]}
 if windowsOnly and (V/'updater-integration.json').exists():
  updaterEvidence=json.loads((V/'updater-integration.json').read_text(encoding='utf-8'));assert updaterEvidence['passed'];report['updaterIntegration']=updaterEvidence
 if (V/'telegram-verification.json').exists():report['telegram']=json.loads((V/'telegram-verification.json').read_text(encoding='utf-8'))
 
+if windowsOnly:
+ components=json.loads((V/'components-verification.json').read_text(encoding='utf-8'));assert components['passed'];report['components']=components
 if (V/'scale-results.json').exists():report['scale']=json.loads((V/'scale-results.json').read_text(encoding='utf-8'))
 (V/'release-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 (A/'SHA256SUMS.txt').write_text('\n'.join(f"{f['sha256']}  {f['name']}" for f in report['files'])+'\n',encoding='utf-8')

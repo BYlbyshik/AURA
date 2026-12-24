@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.10
+
+Windows local Telegram API and optional components.
+
+- Download verified Telegram Bot API and FFmpeg packages from Settings → Components, with stable progress and cancellation. The main installer and portable package no longer carry either executable.
+- Run the official local Bot API on loopback only, restricted to the configured bot. Receive large files without the cloud Bot API download limit; send originals up to Telegram’s 2000 MB limit. Keep owner-only authentication and import filters.
+- Encrypt the user’s API ID / API Hash with Windows protected storage. Preserve owner pairing when switching API modes, stop the bot when the local server exits and never silently fall back to the cloud.
+- Brand the Windows installer with AURA artwork, readable Russian/English copy, a folder picker and installation stages. Preserve silent update arguments and existing decoder installations.
+- Move downloaded components with the selected data location. Leave Android at 0.3.5; its Telegram client can use the Windows-hosted bot.
+
 ## 0.3.9
 
 Windows Telegram integration, built on 0.3.8 with the complete Orbit queue and favourites bridge.
