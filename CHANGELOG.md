@@ -2,6 +2,9 @@
 
 ## 0.3.11
 
+- Add the Android 0.3.11 APK to the same release, retaining the 0.3.5 signing certificate and increasing its version code for in-place updates.
+- Derive Android version metadata and the output filename from the project version; require explicit opt-in before generating a new signing identity.
+
 - Make Telegram API ID and API Hash optional. A BotFather token alone uses cloud mode with a 20 MB inbound limit (50 MB outbound).
 - Add clear 20 MB / 2000 MB mode indicators. Saving optional credentials with a connected bot downloads the verified component if necessary and activates local mode. Credentials saved before connecting the token are applied when the bot is connected.
 - Return to standard mode and remove API credentials in one action, preserving the paired owner. Only erase credentials after local logout succeeds.
