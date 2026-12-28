@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="180" android:viewportHeight="180">
+    <!-- Center the original mark at (90, 90) inside the 66dp safe circle. -->
+    <group android:translateX="26" android:translateY="22">
+        <path android:strokeColor="#AC9BFF" android:strokeWidth="12"
+            android:strokeLineCap="round" android:pathData="M29,100Q64,-28 99,100" />
+        <path android:strokeColor="#6CEDFF" android:strokeWidth="6"
+            android:strokeLineCap="round" android:pathData="M43,81Q55,72 64,81T88,80" />
+    </group>
+</vector>

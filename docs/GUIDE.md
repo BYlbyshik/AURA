@@ -5,7 +5,7 @@ AURA plays a local music collection on Windows x64 and Android 8 or later. You c
 ## Install or update
 
 - **Windows Setup** lets you choose the program folder, creates shortcuts and registers audio formats. Choose the default player in Windows Settings. **Portable** runs directly from the executable. Both editions keep the library in `%APPDATA%/AURA` by default.
-- **Android** supports arm64-v8a, armeabi-v7a and x86_64. Download the [Android 0.3.11 APK](https://github.com/BYlbyshik/AURA/releases/download/v0.3.11/AURA-0.3.11-Android.apk). It uses the same signing key as 0.3.5. Install it over the existing app to preserve your collection. The 0.3.2 update also fixed the sharing tab. You can add the playback widget from your home screen's widget picker. It shows the artwork, artist, title and playback controls.
+- **Android** supports arm64-v8a, armeabi-v7a and x86_64. Download the [Android 0.3.12 APK](https://github.com/BYlbyshik/AURA/releases/download/v0.3.12/AURA-0.3.12-Android.apk). It uses the same signing key as 0.3.5. Install it over the existing app to preserve your collection. The 0.3.2 update also fixed the sharing tab. You can add the playback widget from your home screen's widget picker. It shows the artwork, artist, title and playback controls.
 - **Updating Windows 0.3.4 or 0.3.5** requires a one-time manual installation of [Setup or Portable from 0.3.11](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.11). Those versions cannot reliably install the updater fix themselves.
 - **Subsequent updates** use verified GitHub release downloads. Windows applies a ready update when you exit. Android asks you to confirm installation. Since 0.3.3, the download card stays in place while the bar and counter update.
 

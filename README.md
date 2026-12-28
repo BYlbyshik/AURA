@@ -44,7 +44,9 @@ The first launch walks through language, effects and library preferences, then o
 ![First-time setup in English](docs/screenshots/onboarding.png)
 
 
-**Windows 0.3.11 makes Telegram API credentials optional: a BotFather token enables 20 MB inbound cloud mode; adding API ID and API Hash prepares large-file mode automatically. Owner-only access and the complete Orbit integration are preserved.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.11); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair. The same [0.3.11 release](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.11) also includes the Android APK, signed with the existing release certificate for installation over 0.3.5. Install over the existing app to preserve your collection.
+**Windows 0.3.11 makes Telegram API credentials optional: a BotFather token enables 20 MB inbound cloud mode; adding API ID and API Hash prepares large-file mode automatically. Owner-only access and the complete Orbit integration are preserved.** Install this hotfix once using [Windows Setup or Portable](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.11); the broken updater in 0.3.4–0.3.5 cannot reliably install its own repair.
+
+[Android 0.3.12](https://github.com/BYlbyshik/AURA/releases/tag/v0.3.12) adds an adaptive launcher icon for Android 8 and later. Install the APK over the existing app to preserve your collection.
 
 Use the packages attached to a published release, or build them yourself:
 

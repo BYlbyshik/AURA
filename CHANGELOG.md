@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.12 (Android)
+
+- Use an adaptive launcher icon with a full dark background, a larger AURA mark and support for themed icons. The music widget keeps its existing artwork.
+
 ## 0.3.11
 
 - Add the Android 0.3.11 APK to the same release, retaining the 0.3.5 signing certificate and increasing its version code for in-place updates.
