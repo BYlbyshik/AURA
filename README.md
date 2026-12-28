@@ -137,3 +137,12 @@ If you enjoy AURA, you can buy me some cookies. Thank you for your support!
 | Method | Address |
 | --- | --- |
 | Bitcoin (BTC) | `bc1qm43lfll2fm088jhnnaa37p48zxxc5dvuakzteu` |
+
+
+---
+
+## 🥔 [Bulba Launcher](https://github.com/BYlbyshik/Bulba-Launcher)
+
+**[Download for Windows](https://github.com/BYlbyshik/Bulba-Launcher/releases/latest/download/Bulba-Launcher.exe) · [Download for Android](https://github.com/BYlbyshik/Bulba-Launcher/releases/latest/download/Bulba-Launcher.apk)**
+
+Browse, install and update BYlbyshik apps from one catalog. Each app also remains available on its own release page.
