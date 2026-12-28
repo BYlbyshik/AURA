@@ -3,7 +3,7 @@
   <h1>AURA</h1>
   <p><strong>Your collection. Your frequency.</strong></p>
   <p>An offline music library for Windows and Android, with expressive visuals and local control.</p>
-  <p><a href="#get-started">Get started</a> · <a href="#build-from-source">Build</a> · <a href="docs/FORMAT.md">AURA Pack format</a> · <a href="README.ru.md">Русский</a></p>
+  <p><a href="#get-started">Get started</a> · <a href="#build-from-source">Build</a> · <a href="docs/FORMAT.md">AURA Pack format</a> · <a href="docs/GUIDE.md">User guide</a></p>
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-9eafff" />
   <img alt="Android 8 and later" src="https://img.shields.io/badge/Android-8%2B-b8a0ff" />
   <img alt="GPL version 3 or later" src="https://img.shields.io/badge/License-GPL--3.0--or--later-f0a0d4" />
